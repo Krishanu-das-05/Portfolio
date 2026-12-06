@@ -1,0 +1,16 @@
+.section {
+  position: relative;
+  min-height: 100vh;
+  padding: calc(var(--header-h) + 48px) var(--gutter) calc(var(--np-h) + 64px);
+}
+
+.chip {
+  display: inline-block;
+  margin: 0;
+  padding: 8px 12px;
+  color: var(--ac);
+}
+
+.heading {
+  margin-top: 28px;
+}

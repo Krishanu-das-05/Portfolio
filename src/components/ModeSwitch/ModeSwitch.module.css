@@ -1,0 +1,32 @@
+.switch {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+}
+
+.btn {
+  min-width: 44px;
+  min-height: 32px;
+  padding: 4px 10px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  font-family: var(--f-led);
+  font-weight: 900;
+  font-size: 14px;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition:
+    background 0.2s var(--ease-ui),
+    color 0.2s var(--ease-ui);
+}
+
+.btn[aria-pressed='true'] {
+  background: var(--ac);
+  color: var(--on-ac);
+}
+
+.btn:hover:not([aria-pressed='true']) {
+  background: var(--line);
+}

@@ -1,0 +1,14 @@
+.banner {
+  position: fixed;
+  top: calc(var(--header-h) + 4px);
+  left: 50%;
+  z-index: 49;
+  transform: translateX(-50%);
+  padding: 8px 16px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.banner a {
+  color: var(--ac);
+}

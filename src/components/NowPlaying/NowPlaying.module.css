@@ -1,0 +1,58 @@
+.bar {
+  position: fixed;
+  left: var(--gutter);
+  right: var(--gutter);
+  bottom: 14px;
+  z-index: 50;
+  height: var(--np-h);
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 0 18px;
+  border-radius: 999px;
+  font-family: var(--f-mono);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.title {
+  margin: 0;
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.num {
+  color: var(--ac);
+}
+
+.feeling {
+  color: var(--mut);
+}
+
+.track {
+  flex: 0 0 min(26vw, 320px);
+  height: 3px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.fill {
+  height: 100%;
+  background: var(--ac);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+@media (max-width: 600px) {
+  .track {
+    flex-basis: 25%;
+  }
+  .feeling {
+    display: none;
+  }
+}

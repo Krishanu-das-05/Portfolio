@@ -1,0 +1,114 @@
+.hero {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: calc(var(--header-h) + 6vh) var(--gutter) calc(var(--np-h) + 32px);
+}
+
+.prompt {
+  margin: 0;
+  text-align: center;
+  font-size: clamp(12px, 1.3vw, 18px);
+  letter-spacing: 0.4em;
+}
+
+.typed {
+  display: inline-block;
+  animation: type 0.9s steps(4) 0.3s both;
+}
+
+.cursor {
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes type {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+}
+
+.card {
+  max-width: 520px;
+  padding: 22px 26px;
+  border-radius: var(--radius);
+}
+
+.cat {
+  margin: 0;
+  color: var(--ac);
+}
+
+.name {
+  margin: 6px 0 0;
+  font-size: clamp(36px, 4.4vw, 64px);
+  font-weight: 900;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+}
+
+.role {
+  margin: 12px 0 0;
+  color: var(--mut);
+}
+
+.thesis {
+  margin: 14px 0 0;
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+.rules {
+  margin: 0;
+  padding: 18px 26px 18px 48px;
+  border-radius: var(--radius);
+  font-size: 14px;
+  line-height: 2;
+}
+
+.rules li {
+  animation: rule-beat 2.5s steps(1) infinite;
+  animation-delay: calc(var(--n) * 0.5s);
+}
+
+@keyframes rule-beat {
+  0% {
+    color: var(--c);
+  }
+  20% {
+    color: inherit;
+  }
+}
+
+:global(html.ink) .rules li {
+  animation: none;
+}
+
+@media (max-width: 767px) {
+  .bottom {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .rules {
+    font-size: 13px;
+    line-height: 1.8;
+  }
+}
