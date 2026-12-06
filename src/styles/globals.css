@@ -68,9 +68,7 @@ button {
 html.ink .diff {
   color: var(--fg);
   mix-blend-mode: normal;
-  text-shadow:
-    0 0 22px #fff,
-    0 0 6px #fff;
+  text-shadow: 0 0 10px rgba(242, 241, 237, 0.75);
 }
 
 /* Rule colours fail contrast on paper; in INK, text drops to --fg and only dots and glows keep the colour. */

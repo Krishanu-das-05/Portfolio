@@ -112,8 +112,10 @@
     filter 0.5s;
 }
 
+/* The active card is opaque, so the cards stacked behind it never bleed through. */
 .card[data-front] {
   position: relative;
+  background: var(--bg);
 }
 
 .copy {

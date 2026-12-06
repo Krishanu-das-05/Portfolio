@@ -9,7 +9,7 @@ const STEP_MS = 1500;
 /** Cycles the five rule words, then lands on the last one. Static under reduced motion. */
 export function LedWall({ words }: { words: readonly string[] }) {
   const reduced = useReducedMotion();
-  const ref = useRef<HTMLParagraphElement>(null);
+  const ref = useRef<HTMLDivElement>(null);
   const [i, setI] = useState(0);
   const [inView, setInView] = useState(false);
 
@@ -28,14 +28,12 @@ export function LedWall({ words }: { words: readonly string[] }) {
   }, [reduced, inView, words.length]);
 
   const word = reduced ? words[words.length - 1] : words[i];
+  // Decorative: the words repeat the five rules, so screen readers skip it entirely.
   return (
-    <>
-      <p ref={ref} className={styles.wall} aria-hidden="true">
-        <span key={word} className={styles.word}>
-          {word}
-        </span>
-      </p>
-      <p className="sr-only">{words.join(', ')}</p>
-    </>
+    <div ref={ref} className={styles.wall} aria-hidden="true">
+      <span key={word} className={styles.word}>
+        {word}
+      </span>
+    </div>
   );
 }
