@@ -1,6 +1,6 @@
 /**
  * Path line with dates and roles: design/reference-source/site.src.html, built from
- * Resume.dc.html facts as FLOW.md asks. Used in the hero and in "say hi".
+ * Resume.dc.html facts as FLOW.md asks. Shown once, in the hero.
  */
 export type PathStep = { where: string; when?: string; what?: string };
 
