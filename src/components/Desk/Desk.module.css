@@ -165,9 +165,12 @@
 }
 
 .mix {
+  --dot-on: color-mix(in srgb, var(--fg) 55%, transparent);
+  --dot-off: color-mix(in srgb, var(--fg) 12%, transparent);
   width: 100%;
   margin-top: 8px;
-  border-collapse: collapse;
+  padding: 8px 12px;
+  border-collapse: separate;
   font-family: var(--f-mono);
   font-size: 12px;
 }

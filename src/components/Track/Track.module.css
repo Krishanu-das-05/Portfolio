@@ -1,0 +1,175 @@
+.track {
+  margin-top: 40px;
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tb {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  background: var(--pan);
+  color: var(--fg);
+  font-family: var(--f-mono);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+
+.tb[aria-pressed='true'] {
+  background: var(--fg);
+  color: var(--bg);
+}
+
+.go {
+  background: var(--ac);
+  border-color: var(--ac);
+  color: var(--on-ac);
+}
+
+.beats {
+  position: relative;
+  display: flex;
+  margin-top: 26px;
+  border-top: 2px solid var(--line);
+  overflow-x: auto;
+  background: var(--pan);
+}
+
+.fill {
+  position: absolute;
+  top: -2px;
+  left: 0;
+  height: 2px;
+  background: var(--ac);
+  transition: width 0.7s var(--ease-ui);
+}
+
+.bt {
+  flex: 1 0 auto;
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  padding: 12px 10px 8px;
+  color: var(--mut);
+  font-family: var(--f-mono);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.bt[data-past] {
+  color: var(--fg);
+}
+
+.bt[aria-pressed='true'] {
+  color: var(--ac);
+}
+
+/* All cards share one grid cell, so the stack is as tall as its tallest card. */
+.cards {
+  position: relative;
+  display: grid;
+  min-height: 440px;
+  margin-top: 22px;
+  perspective: 1400px;
+}
+
+.card {
+  grid-area: 1 / 1;
+  display: flex;
+  align-content: flex-start;
+  flex-wrap: wrap;
+  gap: 26px;
+  padding: 30px;
+  overflow: hidden;
+  transition:
+    transform 0.7s var(--ease-ui),
+    opacity 0.5s,
+    filter 0.5s;
+}
+
+.copy {
+  flex: 1 1 380px;
+  min-width: 0;
+}
+
+.k {
+  margin: 0;
+  font-family: var(--f-mono);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  color: var(--ac);
+}
+
+.hd {
+  margin: 10px 0 0;
+  font-size: clamp(24px, 2.7vw, 38px);
+  line-height: 1.04;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+.pts {
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pts li {
+  padding: 9px 0;
+  border-bottom: 1px dashed var(--line);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.pts li::before {
+  content: '› ';
+  font-family: var(--f-mono);
+  color: var(--ac2);
+}
+
+.art {
+  flex: 1 1 360px;
+  min-width: 0;
+  margin: 0;
+  align-self: center;
+  padding: 20px;
+  border: 1px solid var(--line);
+  font: 400 12.5px/1.5 var(--f-mono);
+  color: var(--ac);
+  overflow: auto;
+}
+
+/* Below 768 px: cards stack without depth blur. */
+@media (max-width: 767px) {
+  .card {
+    padding: 20px;
+    filter: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: opacity 0.3s;
+  }
+}

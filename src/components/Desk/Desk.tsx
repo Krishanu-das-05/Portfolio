@@ -79,12 +79,12 @@ export function Desk() {
             })}
           </div>
         </div>
-        <table className={styles.mix}>
+        <table className={`${styles.mix} glass`}>
           <thead>
             <tr>
               <th scope="col">THE MIX</th>
               {rules.map((r) => (
-                <th key={r.id} scope="col" style={{ color: r.color }}>
+                <th key={r.id} scope="col" className="rc" style={{ '--c': r.color } as CSSProperties}>
                   {r.id}
                 </th>
               ))}
@@ -102,7 +102,7 @@ export function Desk() {
                       <span
                         className={styles.dot}
                         style={{
-                          background: has ? (lit ? r.color : 'rgba(255,255,255,.55)') : 'rgba(255,255,255,.1)',
+                          background: has ? (lit ? r.color : 'var(--dot-on)') : 'var(--dot-off)',
                           boxShadow: lit ? `0 0 14px ${r.color}` : 'none',
                           transform: `scale(${lit ? 1.35 : has ? 1 : 0.55})`,
                         }}
@@ -117,8 +117,8 @@ export function Desk() {
         </table>
       </div>
 
-      <div className={`${styles.info} glass`} aria-live="polite">
-        <p className={styles.rlab} style={{ color: cur.color }}>
+      <div className={`${styles.info} glass`} aria-live="polite" style={{ '--c': cur.color } as CSSProperties}>
+        <p className={`${styles.rlab} rc`}>
           {cur.id} · SOLOED · EVIDENCE ACROSS THE WORK
         </p>
         <h3 className={styles.title}>{cur.title}</h3>
@@ -126,7 +126,7 @@ export function Desk() {
         <ul key={cur.id} className={styles.evs}>
           {cur.evidence.map((e, j) => (
             <li key={j} className={`${styles.ev} glass`} style={{ animationDelay: `${j * 70}ms` }}>
-              <span className={styles.p} style={{ color: cur.color }}>
+              <span className={`${styles.p} rc`}>
                 {e.project}
               </span>
               <span className={styles.t}>{e.text}</span>
