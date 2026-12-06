@@ -1,24 +1,29 @@
+/**
+ * Source: design/prototypes/Method.dc.html (nav, hero, section labels, headings, ledes, NOW,
+ * hello) and design/reference-source/site.src.html (the five hero words, page description).
+ */
 export const site = {
   title: 'krishanu (real data)',
-  name: 'krishanu das',
-  cat: 'KD000',
-  role: 'Applied AI Engineer',
-  city: 'Bengaluru',
-  thesis: 'One engineer, five rules, applied across every build.',
+  description: 'Krishanu Das builds agent systems on real data. Five rules, applied everywhere.',
+  tag: 'KRISHANU DAS · APPLIED AI ENGINEER · BENGALURU',
+  name: 'krishanu das.',
+  lede: 'I build agent systems on real data. Underneath every project are the same five rules. Below, you can solo each one and watch it light up across everything I’ve made.',
+  hint: { move: 'move', hold: ' · then hold still', formed: 'krishanu' },
+  five: ['measure', 'right-size', 'contain', 'replay', 'doubt'],
   email: 'krishanu05.das@gmail.com',
   links: [
-    { label: 'GitHub', short: 'GITHUB.COM/KRISHANU-DAS-05', href: 'https://github.com/krishanu-das-05' },
-    { label: 'dev.to', short: 'DEV.TO/KRISHANU_DAS', href: 'https://dev.to/krishanu_das' },
+    { label: 'github', href: 'https://github.com/Krishanu-das-05' },
+    { label: 'dev.to', href: 'https://dev.to/krishanu_das' },
   ],
-  wall: ['measure', 'right-size', 'contain', 'replay', 'doubt', 'say hi.'],
+  wall: ['measure', 'right-size', 'contain', 'replay', 'doubt', 'say hi'],
+  nowLabel: 'NOW PLAYING',
+  resumeLabel: 'RÉSUMÉ',
 } as const;
 
-/**
- * Features that depend on content Krishanu has not supplied yet, or on a
- * milestone that has not shipped. Anything false stays out of the DOM.
- */
+/** Anything waiting on a later milestone. False keeps it out of the DOM. */
 export const features = {
   resume: false,
+  releases: false,
   notes: false,
 } as const;
 
@@ -26,22 +31,47 @@ export type SectionId = 'top' | 'method' | 'tracks' | 'releases' | 'notes' | 'he
 
 export type Section = {
   id: SectionId;
-  num: string;
   nav?: string;
-  label: string;
+  label?: string;
   heading?: string;
-  name: string;
-  feeling?: string;
+  lede?: string;
+  /** Now-playing text: name (feeling). */
+  now: string;
   enabled: boolean;
 };
 
 export const sections: Section[] = [
-  { id: 'top', num: '00', label: 'FLATLINE', name: 'krishanu', feeling: 'real data', enabled: true },
-  { id: 'method', num: '01', nav: 'method', label: 'THE METHOD', heading: 'five rules. solo one.', name: 'the method', feeling: 'five rules. solo one.', enabled: true },
-  { id: 'tracks', num: '02', nav: 'tracks', label: 'DEEP TRACKS', heading: 'one build, seven beats.', name: 'deep tracks', feeling: 'one build, seven beats.', enabled: true },
-  { id: 'releases', num: '03', nav: 'releases', label: 'RELEASES', heading: 'everything else, playable.', name: 'releases', feeling: 'everything else, playable.', enabled: true },
-  { id: 'notes', num: '04', nav: 'notes', label: 'NOTES', name: 'notes', enabled: features.notes },
-  { id: 'hello', num: '05', nav: 'hello', label: 'HELLO', name: 'hello', feeling: 'say hi.', enabled: true },
+  { id: 'top', now: 'krishanu (real data)', enabled: true },
+  {
+    id: 'method',
+    nav: 'method',
+    label: '01 · THE METHOD',
+    heading: 'five rules. solo one.',
+    lede: 'Each fader is a rule I keep coming back to. Solo it, and the evidence lights up across every build, write-up and note. The grid shows where each rule shows up.',
+    now: 'the method (five rules)',
+    enabled: true,
+  },
+  {
+    id: 'tracks',
+    nav: 'tracks',
+    label: '02 · DEEP TRACKS',
+    heading: 'one build, seven beats.',
+    lede: 'Problem, numbers, options, decision, evidence, what broke, what next. The same seven beats for a production platform and a system-design exercise, so you can compare how I think at both sizes.',
+    now: 'deep tracks (seven beats)',
+    enabled: true,
+  },
+  {
+    id: 'releases',
+    nav: 'releases',
+    label: '03 · RELEASES · KD001 – KD008',
+    heading: 'everything else, playable.',
+    lede: 'Eight builds, one pad each. Every pad plays its own chord, recolours the tunnel and opens the release notes. Sound on.',
+    now: 'releases (play the work)',
+    enabled: features.releases,
+  },
+  { id: 'notes', nav: 'notes', label: '04 · NOTES', heading: 'written, and explained.', now: 'notes (written, and explained)', enabled: features.notes },
+  { id: 'hello', nav: 'hello', label: 'say hi', now: 'hello (say hi)', enabled: true },
 ];
 
 export const enabledSections = sections.filter((s) => s.enabled);
+export const section = (id: SectionId) => sections.find((s) => s.id === id)!;

@@ -1,0 +1,220 @@
+/** Source: design/prototypes/Pads.dc.html (W, D). */
+export type Release = {
+  cat: `KD00${number}`;
+  name: string;
+  paren: string;
+  when: string;
+  hue: number;
+  chord: number[];
+  desc: string;
+  diagram: string;
+  notes: string[];
+  stack: string;
+  /** Only set where a real link exists. */
+  href?: string;
+};
+
+export type DrumPad = { kind: string; label: string };
+
+export const releases: Release[] = [
+  {
+    cat: "KD001",
+    name: "factorymind",
+    paren: "four million torque readings",
+    when: "2024 → now",
+    hue: 0.08,
+    chord: [
+      146.8,
+      220,
+      277.2,
+      370
+    ],
+    desc: "A team of agents that does the first pass of a failure investigation on a car assembly line.",
+    diagram: "torque ─▶ lakebase ─▶ LangGraph agents\n                         │ GraphRAG · pgvector\n                         │ text→SQL ─▶ validator\nengineer ◀── 4-tier gate ◀┘",
+    notes: [
+      "€3M direct savings; downtime and rework 14% → 9%",
+      "~150 golden questions from the engineers who solved them",
+      "2nd place, MO Digital Innovation Awards 2026"
+    ],
+    stack: "LangGraph · MCP · Databricks · Langfuse",
+    href: "/work/factorymind"
+  },
+  {
+    cat: "KD002",
+    name: "harness lab",
+    paren: "same model, different hands",
+    when: "oct – nov 2026",
+    hue: 0.85,
+    chord: [
+      123.5,
+      185,
+      246.9,
+      293.7
+    ],
+    desc: "Same tasks, same model, different agent harnesses. Six subsystems you can swap one at a time.",
+    diagram: "tasks ─▶ harness A │ B │ C ─▶ sandbox\n              │\n       event log ─▶ eval ─▶ report",
+    notes: [
+      "Loop, tools, context, safety, sessions, orchestration",
+      "Every model call through one spend-capped key",
+      "Built over five Saturdays, v1 scope frozen"
+    ],
+    stack: "FastAPI · Postgres · OpenRouter"
+  },
+  {
+    cat: "KD003",
+    name: "querypilot",
+    paren: "ask your spreadsheet",
+    when: "oct 2026 · shipped",
+    hue: 0.42,
+    chord: [
+      185,
+      233.1,
+      277.2,
+      370
+    ],
+    desc: "A data-analyst agent over data you upload: ask in plain language, it writes and runs the SQL. Deployed, then frozen.",
+    diagram: "upload ─▶ ingest ─▶ schema\n                     │\nquestion ─▶ text→SQL ─▶ run ─▶ answer",
+    notes: [
+      "Live on Vercel with synthetic demo data only",
+      "Backend moved to Python + FastAPI, with Google login",
+      "Shipped, frozen, credentials rotated, moved on"
+    ],
+    stack: "FastAPI · Supabase · Vercel · OpenRouter",
+    href: "https://github.com/Krishanu-das-05/QueryPilot"
+  },
+  {
+    cat: "KD004",
+    name: "paper-to-repo",
+    paren: "watch the idea move",
+    when: "2026",
+    hue: 0.5,
+    chord: [
+      196,
+      246.9,
+      293.7,
+      392
+    ],
+    desc: "Reads an arXiv paper, works out its core mechanism, and animates it in Manim.",
+    diagram: "pdf ─▶ comprehend ─▶ plan\n                     │\n  mp4 ◀── manim ◀────┘",
+    notes: [
+      "LangGraph comprehension pipeline",
+      "Output is an animation, not a summary"
+    ],
+    stack: "LangGraph · Manim"
+  },
+  {
+    cat: "KD005",
+    name: "agent-platform",
+    paren: "out of the factory",
+    when: "2026",
+    hue: 0.3,
+    chord: [
+      220,
+      277.2,
+      329.6,
+      440
+    ],
+    desc: "A multi-agent framework pulled out of production work and open-sourced.",
+    diagram: "orchestrator ─▶ agent ─▶ tools\n      │         agent ─▶ tools\n      └──────── agent ─▶ tools",
+    notes: [
+      "Extracted from a production multi-agent system",
+      "Open-sourced so it works outside manufacturing"
+    ],
+    stack: "Python · multi-agent"
+  },
+  {
+    cat: "KD006",
+    name: "wolf den",
+    paren: "who's lying",
+    when: "2026",
+    hue: 0.7,
+    chord: [
+      164.8,
+      196,
+      246.9,
+      329.6
+    ],
+    desc: "A social deduction game where LLM agents bluff, accuse and vote each other out.",
+    diagram: "night ─▶ agents scheme\n day  ─▶ accuse ─▶ vote ─▶ eliminate",
+    notes: [
+      "Hidden roles, played entirely by agents",
+      "Runs in containers"
+    ],
+    stack: "Supabase · Azure OpenAI · Podman"
+  },
+  {
+    cat: "KD007",
+    name: "lumen",
+    paren: "learning rust out loud",
+    when: "2026",
+    hue: 0.95,
+    chord: [
+      174.6,
+      220,
+      261.6,
+      349.2
+    ],
+    desc: "A generative-art language in Rust, targeting WebAssembly so programs draw in the browser.",
+    diagram: "source ─▶ lexer ─▶ parser ─▶ eval\n                              │\n                        wasm ─▶ canvas",
+    notes: [
+      "A language, built to learn the language"
+    ],
+    stack: "Rust · WASM · Next.js"
+  },
+  {
+    cat: "KD008",
+    name: "weight edits",
+    paren: "measure it first",
+    when: "nov 2026",
+    hue: 0.15,
+    chord: [
+      130.8,
+      196,
+      246.9,
+      329.6
+    ],
+    desc: "Before trusting a weight edit to a small model, measure the bug it claims to fix.",
+    diagram: "baseline ─▶ measure bug\nedited   ─▶ measure bug ─▶ compare",
+    notes: [
+      "CPU-only, small models",
+      "Written up on dev.to"
+    ],
+    stack: "Python · evals",
+    href: "https://dev.to/krishanu_das/before-trusting-a-weight-edit-i-measured-the-bug-it-fixes-401f"
+  }
+];
+
+export const drumPads: DrumPad[] = [
+  {
+    kind: "kick",
+    label: "kick"
+  },
+  {
+    kind: "clap",
+    label: "clap"
+  },
+  {
+    kind: "hat",
+    label: "hat"
+  },
+  {
+    kind: "open",
+    label: "open hat"
+  },
+  {
+    kind: "sub",
+    label: "sub"
+  },
+  {
+    kind: "stab",
+    label: "stab"
+  },
+  {
+    kind: "vox",
+    label: "vox chop"
+  },
+  {
+    kind: "riser",
+    label: "riser"
+  }
+];

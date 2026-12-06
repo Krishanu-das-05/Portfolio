@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Terminal — talk to the site</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}.tin:focus{outline:none}</style>
+</helmet>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 15px; line-height: 1.6; color: var(--fg, #F5F1E6); background: var(--pan, rgba(6,6,6,.8)); border: 1px solid var(--line, #333); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px)">
+<div style="display: flex; gap: 8px; align-items: center; padding: 12px 16px; border-bottom: 1px solid var(--line, #333); font-size: 12px; color: var(--mut, #B0AA9C)"><span style="width: 10px; height: 10px; border-radius: 50%; background: #FF2E88"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: #FFC53D"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: #C6FF3D"></span><span style="margin-left: 10px">guest@krishanu.das: ~</span></div>
+<div style="padding: 18px 20px; height: 340px; overflow-y: auto; display: flex; flex-direction: column-reverse">
+<div>
+<sc-for list="{{lines}}" as="l" hint-placeholder-count="4"><div style="white-space: pre-wrap; color: {{l.c}}">{{l.t}}</div></sc-for>
+<label style="display: flex; gap: 10px; align-items: center"><span style="color: var(--ac, #FFC53D)">❯</span><input class="tin" value="{{val}}" onChange="{{type}}" onKeyDown="{{key}}" aria-label="Terminal command" placeholder="type help" autocomplete="off" spellcheck="false" style="flex: 1; min-height: 32px; border: 0; background: transparent; color: inherit; font: inherit"></label>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"onMood":{"editor":null},"$preview":{"width":760,"height":400}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    const out = st.out || [{ t: 'welcome. this site has a shell. try: help', c: 'var(--mut, #B0AA9C)' }];
+    const W = {
+      factorymind: 'agents that investigate assembly-line torque failures. GraphRAG + pgvector, validated text-to-SQL, 4-tier governance gate. €3M saved; downtime + rework 14% → 9%.',
+      harnesslab: 'same tasks, same model, different agent harnesses. six swappable subsystems, every call through one capped key.',
+      'paper-to-repo': 'arXiv paper in, Manim animation of its core mechanism out. LangGraph comprehension pipeline.',
+      'agent-platform': 'open-source multi-agent framework, extracted from production.',
+      wolfden: 'LLM agents play a social deduction game. who bluffs best?',
+      lumen: 'a generative-art language in Rust, targeting WebAssembly.',
+      codeatlas: 'python ast → call graph → answers. a five-level LLD build ladder.',
+      querypilot: 'data-analyst agent over your uploads. text-to-SQL, FastAPI, Supabase, Vercel. shipped oct 2026.',
+      'url-shortener': 'counter + base62, not a hash. 302, not 301. one postgres, no sharding: 1.37 TB/yr fits.'
+    };
+    const run = (raw) => {
+      const cmd = raw.trim().toLowerCase(), [c0, a1] = cmd.split(/\s+/);
+      let r;
+      if (!cmd) r = '';
+      else if (c0 === 'help') r = 'whoami · ls · cat <name> · mood led|acid|ink · stack · github · contact · clear';
+      else if (c0 === 'whoami') r = 'krishanu das. applied ai engineer, bengaluru. builds agent systems, and the harnesses + evals that check them.';
+      else if (c0 === 'ls') r = Object.keys(W).join('   ');
+      else if (c0 === 'cat') r = W[a1] || 'cat: ' + (a1 || '') + ': no such project. try ls';
+      else if (c0 === 'stack') r = 'python · rust · langgraph · mcp · graphrag · pgvector · databricks · fastapi · postgres · langfuse';
+      else if (c0 === 'github') r = 'github.com/Krishanu-das-05';
+      else if (c0 === 'contact') r = 'krishanu05.das@gmail.com · dev.to/krishanu_das';
+      else if (c0 === 'mood' && ['led', 'acid', 'ink'].includes(a1)) { if (this.props.onMood) this.props.onMood(a1); r = 'mood → ' + a1; }
+      else if (cmd === 'sudo hire krishanu') r = 'permission granted. krishanu05.das@gmail.com';
+      else if (c0 === 'clear') { this.setState({ out: [], val: '' }); return; }
+      else r = c0 + ': command not found. try help';
+      this.setState({ out: out.concat([{ t: '❯ ' + raw, c: 'var(--ac, #FFC53D)' }, { t: r, c: 'var(--fg, #F5F1E6)' }]).slice(-40), val: '' });
+    };
+    return {
+      lines: out, val: st.val ?? '',
+      type: (e) => this.setState({ val: e.target.value }),
+      key: (e) => { if (e.key === 'Enter') run(e.target.value); }
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { enabledSections, features } from '@/content/site';
+import { enabledSections, features, site } from '@/content/site';
 import { ModeSwitch } from '../ModeSwitch/ModeSwitch';
 import styles from './Header.module.css';
 
@@ -26,7 +26,7 @@ export function Header() {
         </div>
         {features.resume && (
           <Link href="/resume" className={`${styles.pill} ${styles.resume}`}>
-            RÉSUMÉ
+            {site.resumeLabel}
           </Link>
         )}
       </div>

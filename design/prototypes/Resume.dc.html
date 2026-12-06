@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Résumé — Krishanu Das</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;800;900&amp;family=JetBrains+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}.mono{font-family:'JetBrains Mono',monospace}@media print{button{display:none}}</style>
+</helmet>
+<article style="background: #F7F6F2; color: #111; padding: 120px 24px 96px; font-family: 'Inter Tight', sans-serif">
+<div style="max-width: 820px; margin: 0 auto">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; border-bottom: 2px solid #111; padding-bottom: 18px">
+<div><h1 style="margin: 0; font-size: 44px; font-weight: 900; letter-spacing: -.03em">Krishanu Das</h1><div style="margin-top: 6px; font-size: 17px">Applied AI Engineer · Bengaluru</div></div>
+<div class="mono" style="font-size: 13px; line-height: 1.7; text-align: right"><a href="mailto:krishanu05.das@gmail.com" style="color: #111">krishanu05.das@gmail.com</a><br><a href="https://github.com/Krishanu-das-05" style="color: #111">github.com/Krishanu-das-05</a><br><a href="https://dev.to/krishanu_das" style="color: #111">dev.to/krishanu_das</a></div>
+</div>
+<h2 class="mono" style="margin: 32px 0 12px; font-size: 12px; letter-spacing: .16em; color: #555">EXPERIENCE</h2>
+<div style="display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap"><b style="font-size: 18px">Mercedes-Benz R&amp;D India</b><span class="mono" style="font-size: 13px">Jan 2024 – now</span></div>
+<div style="margin-top: 4px; font-size: 15px; color: #444">Applied AI Engineer (Oct 2025 –) · Graduate Apprentice Trainee (Oct 2024 – Oct 2025) · AI Intern (Jan – Sep 2024)</div>
+<ul style="margin: 10px 0 0; padding-left: 20px; font-size: 15.5px; line-height: 1.6">
+<li>Architected FactoryMind, a multi-agent diagnostics platform for an assembly plant: LangGraph, MCP, GraphRAG, pgvector, validated text-to-SQL, four-tier governance gate, Langfuse. €3M direct savings; downtime and rework 14% → 9%; 2nd place, MO Digital Innovation Awards 2026.</li>
+<li>Built a Bronze-to-Lakebase pipeline for 4M+ torque events with watermark-based incremental loads, and a Delta sync behind the management dashboard (11 tables in ~75 s).</li>
+<li>Designed the eval set with plant engineers (~100 common + ~50 rare scenarios); moved scoring from LLM-as-judge to user testing on cost.</li>
+<li>Shipped Logibot (RAG on Azure AI Search, hybrid retrieval + semantic reranking) and BANF Analyzer (document analysis for procurement).</li>
+</ul>
+<h2 class="mono" style="margin: 28px 0 12px; font-size: 12px; letter-spacing: .16em; color: #555">PROJECTS</h2>
+<ul style="margin: 0; padding-left: 20px; font-size: 15.5px; line-height: 1.6">
+<li><b>Harness Lab</b>: same tasks through different coding-agent harnesses; six swappable subsystems, spend-capped. FastAPI, Postgres, OpenRouter.</li>
+<li><b>QueryPilot</b>: data-analyst agent over uploaded data (text-to-SQL). FastAPI, Supabase, Vercel. Deployed.</li>
+<li><b>Paper-to-repo</b>: arXiv paper → Manim animation of its core mechanism, via a LangGraph pipeline. Open source.</li>
+<li><b>agent-platform</b>: domain-agnostic multi-agent framework extracted from production. Open source.</li>
+<li><b>Wolf Den</b> (agents play social deduction) · <b>lumen</b> (generative-art language in Rust → WASM) · <b>CodeAtlas</b> (Python call-graph service)</li>
+</ul>
+<h2 class="mono" style="margin: 28px 0 12px; font-size: 12px; letter-spacing: .16em; color: #555">WRITING</h2>
+<ul style="margin: 0; padding-left: 20px; font-size: 15.5px; line-height: 1.6"><li>Designing a URL Shortener From First Principles (and the Hashing Trap I Fell Into)</li><li>Designing a Rate Limiter for an SMS API: The Mistakes I Made Along the Way</li><li>Before Trusting a Weight Edit, I Measured the Bug It Fixes</li></ul>
+<h2 class="mono" style="margin: 28px 0 12px; font-size: 12px; letter-spacing: .16em; color: #555">SKILLS · EDUCATION</h2>
+<p style="margin: 0; font-size: 15.5px; line-height: 1.6">Python, Rust · LangGraph, MCP, RAG, GraphRAG, pgvector, Azure OpenAI, Azure AI Search · FastAPI, Django, Postgres · Databricks, Lakebase · Langfuse · system design, async Python</p>
+<p style="margin: 10px 0 0; font-size: 15.5px; line-height: 1.6">B.Tech, Computer Science, VIT Vellore (2020–2024) · Research internship, IIT Roorkee</p>
+<button onClick="{{print}}" class="mono" style="margin-top: 32px; min-height: 44px; padding: 0 20px; border: 2px solid #111; background: #111; color: #F7F6F2; font-weight: 700; cursor: pointer">print / save as PDF</button>
+</div>
+</article>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1100,"height":1500}}'>
+class Component extends DCLogic {
+  renderVals() { return { print: () => window.print() }; }
+}
+</script>
+</body>
+</html>

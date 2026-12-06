@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The pads — play the work</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;800&amp;family=JetBrains+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.pad{position:relative;aspect-ratio:1;border:0;border-radius:10px;cursor:pointer;font:700 11px 'JetBrains Mono',monospace;text-align:left;padding:10px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .08s,box-shadow .2s,filter .2s;transform-style:preserve-3d}
+.pad:hover{filter:brightness(1.25)}
+.pad:active{transform:translateZ(-10px) scale(.96)}
+</style>
+</helmet>
+<div ref="{{stageRef}}" onPointerMove="{{tilt}}" style="display: flex; flex-wrap: wrap; gap: 40px; align-items: center; color: var(--fg, #F5F1E6); font-family: 'Inter Tight', sans-serif; --tx: 0; --ty: 0">
+<div style="flex: 1 1 520px; min-width: 0; height: 600px; perspective: 1100px; display: flex; align-items: center; justify-content: center">
+<div style="transform-style: preserve-3d; transform: rotateX(calc(40deg + var(--ty) * -12deg)) rotateZ(calc(-8deg + var(--tx) * 10deg)); transition: transform .2s">
+<div style="padding: 22px; border-radius: 22px; background: #111114; box-shadow: 0 40px 0 #050507, 0 90px 120px rgba(0,0,0,.7), inset 0 0 0 1px rgba(255,255,255,.08); transform-style: preserve-3d">
+<div style="display: flex; justify-content: space-between; margin-bottom: 14px; font: 700 11px 'JetBrains Mono', monospace; color: #8A8794"><span>KD · PADS</span><span>{{status}}</span></div>
+<div style="display: grid; grid-template-columns: repeat(4, 104px); gap: 12px; transform-style: preserve-3d">
+<sc-for list="{{pads}}" as="p" hint-placeholder-count="16">
+<button class="pad" onClick="{{p.hit}}" aria-label="{{p.aria}}" aria-pressed="{{p.on}}" style="background: {{p.bg}}; color: {{p.ink}}; box-shadow: 0 8px 0 {{p.edge}}, 0 0 {{p.glow}} {{p.bg}}; transform: translateZ({{p.z}})"><span>{{p.cat}}</span><span style="font-size: 12px; line-height: 1.2">{{p.label}}</span></button>
+</sc-for>
+</div>
+</div>
+</div>
+</div>
+<div style="flex: 1 1 420px; min-width: 0">
+<div style="font: 700 12px 'JetBrains Mono', monospace; letter-spacing: .14em; color: var(--ac, #C6FF3D)">{{cur.cat}} · {{cur.when}}</div>
+<h3 style="margin: 12px 0 0; font-size: 52px; line-height: .95; font-weight: 800; letter-spacing: -.03em; text-transform: lowercase">{{cur.name}} <span style="font-weight: 500; color: var(--mut, #B0AA9C)">({{cur.paren}})</span></h3>
+<p style="margin: 18px 0 0; font-size: 19px; line-height: 1.55">{{cur.desc}}</p>
+<pre aria-hidden="true" style="margin: 20px 0 0; padding: 18px; border: 1px solid var(--line, #333); font: 400 12.5px/1.5 'JetBrains Mono', monospace; color: var(--ac, #C6FF3D); overflow-x: auto">{{cur.diagram}}</pre>
+<ul style="margin: 16px 0 0; padding: 0; list-style: none">
+<sc-for list="{{cur.notes}}" as="n" hint-placeholder-count="3"><li style="padding: 10px 0; border-bottom: 1px dashed var(--line, #333); font-size: 16px; line-height: 1.5"><span style="font-family: 'JetBrains Mono', monospace; color: var(--ac2, #FF3DF2)">› </span>{{n}}</li></sc-for>
+</ul>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 16px; font: 400 13px 'JetBrains Mono', monospace"><span style="color: var(--mut, #B0AA9C)">{{cur.stack}}</span><sc-if value="{{cur.hasLink}}" hint-placeholder-val="{{ true }}"><a href="{{cur.href}}" style="color: var(--ac, #C6FF3D)">full release →</a></sc-if></div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"onHit":{"editor":null},"$preview":{"width":1180,"height":620}}'>
+class Component extends DCLogic {
+  componentWillUnmount() { if (this.ac) this.ac.close(); }
+  audio() { if (!this.ac) { const A = window.AudioContext || window.webkitAudioContext; if (!A) return null; this.ac = new A(); this.out = this.ac.createGain(); this.out.gain.value = .35; this.out.connect(this.ac.destination); } if (this.ac.state === 'suspended') this.ac.resume(); return this.ac; }
+  noise(len) { const a = this.ac, b = a.createBuffer(1, a.sampleRate * len, a.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; const s = a.createBufferSource(); s.buffer = b; return s; }
+  play(kind, notes) {
+    const a = this.audio(); if (!a) return; const t = a.currentTime, g = a.createGain(); g.connect(this.out);
+    if (kind === 'kick') { const o = a.createOscillator(); o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(40, t + .25); g.gain.setValueAtTime(1, t); g.gain.exponentialRampToValueAtTime(.001, t + .45); o.connect(g); o.start(t); o.stop(t + .5); }
+    else if (kind === 'clap' || kind === 'hat' || kind === 'open') { const n = this.noise(.5), f = a.createBiquadFilter(); f.type = kind === 'clap' ? 'bandpass' : 'highpass'; f.frequency.value = kind === 'clap' ? 1500 : 7000; const len = kind === 'open' ? .35 : kind === 'clap' ? .2 : .06; g.gain.setValueAtTime(kind === 'clap' ? .8 : .4, t); g.gain.exponentialRampToValueAtTime(.001, t + len); n.connect(f); f.connect(g); n.start(t); n.stop(t + len + .05); }
+    else if (kind === 'sub') { const o = a.createOscillator(); o.frequency.value = 55; g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.9, t + .03); g.gain.exponentialRampToValueAtTime(.001, t + 1.2); o.connect(g); o.start(t); o.stop(t + 1.3); }
+    else if (kind === 'riser') { const n = this.noise(2), f = a.createBiquadFilter(); f.type = 'bandpass'; f.Q.value = 6; f.frequency.setValueAtTime(300, t); f.frequency.exponentialRampToValueAtTime(8000, t + 1.8); g.gain.setValueAtTime(.05, t); g.gain.linearRampToValueAtTime(.6, t + 1.8); g.gain.linearRampToValueAtTime(0, t + 1.9); n.connect(f); f.connect(g); n.start(t); n.stop(t + 2); }
+    else if (kind === 'vox') { const o = a.createOscillator(), f1 = a.createBiquadFilter(); o.type = 'sawtooth'; o.frequency.setValueAtTime(220, t); o.frequency.linearRampToValueAtTime(330, t + .3); f1.type = 'bandpass'; f1.Q.value = 8; f1.frequency.setValueAtTime(700, t); f1.frequency.linearRampToValueAtTime(1200, t + .3); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.5, t + .02); g.gain.exponentialRampToValueAtTime(.001, t + .45); o.connect(f1); f1.connect(g); o.start(t); o.stop(t + .5); }
+    else if (kind === 'stab') { this.play('chord', [196, 247, 294, 370]); return; }
+    else if (kind === 'chord') {
+      const f = a.createBiquadFilter(); f.type = 'lowpass'; f.frequency.setValueAtTime(3200, t); f.frequency.exponentialRampToValueAtTime(500, t + 1.4); f.connect(g);
+      g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.35, t + .02); g.gain.exponentialRampToValueAtTime(.001, t + 1.8);
+      (notes || []).forEach((hz, i) => [-6, 6].forEach((det) => { const o = a.createOscillator(); o.type = i === 0 ? 'triangle' : 'sawtooth'; o.frequency.value = hz; o.detune.value = det; const og = a.createGain(); og.gain.value = .18; o.connect(og); og.connect(f); o.start(t); o.stop(t + 1.9); }));
+    }
+  }
+  renderVals() {
+    const W = [
+      { cat: 'KD001', name: 'factorymind', paren: 'four million torque readings', when: '2024 → now', hue: .08, chord: [146.8, 220, 277.2, 370], desc: 'A team of agents that does the first pass of a failure investigation on a car assembly line.', diagram: 'torque ─▶ lakebase ─▶ LangGraph agents\n                         │ GraphRAG · pgvector\n                         │ text→SQL ─▶ validator\nengineer ◀── 4-tier gate ◀┘', notes: ['€3M direct savings; downtime and rework 14% → 9%', '~150 golden questions from the engineers who solved them', '2nd place, MO Digital Innovation Awards 2026'], stack: 'LangGraph · MCP · Databricks · Langfuse', href: 'CaseFactoryMind.dc.html' },
+      { cat: 'KD002', name: 'harness lab', paren: 'same model, different hands', when: 'oct – nov 2026', hue: .85, chord: [123.5, 185, 246.9, 293.7], desc: 'Same tasks, same model, different agent harnesses. Six subsystems you can swap one at a time.', diagram: 'tasks ─▶ harness A │ B │ C ─▶ sandbox\n              │\n       event log ─▶ eval ─▶ report', notes: ['Loop, tools, context, safety, sessions, orchestration', 'Every model call through one spend-capped key', 'Built over five Saturdays, v1 scope frozen'], stack: 'FastAPI · Postgres · OpenRouter', href: 'HarnessLab.dc.html' },
+      { cat: 'KD003', name: 'querypilot', paren: 'ask your spreadsheet', when: 'oct 2026 · shipped', hue: .42, chord: [185, 233.1, 277.2, 370], desc: 'A data-analyst agent over data you upload: ask in plain language, it writes and runs the SQL. Deployed, then frozen.', diagram: 'upload ─▶ ingest ─▶ schema\n                     │\nquestion ─▶ text→SQL ─▶ run ─▶ answer', notes: ['Live on Vercel with synthetic demo data only', 'Backend moved to Python + FastAPI, with Google login', 'Shipped, frozen, credentials rotated, moved on'], stack: 'FastAPI · Supabase · Vercel · OpenRouter', href: 'https://github.com/Krishanu-das-05/QueryPilot' },
+      { cat: 'KD004', name: 'paper-to-repo', paren: 'watch the idea move', when: '2026', hue: .5, chord: [196, 246.9, 293.7, 392], desc: 'Reads an arXiv paper, works out its core mechanism, and animates it in Manim.', diagram: 'pdf ─▶ comprehend ─▶ plan\n                     │\n  mp4 ◀── manim ◀────┘', notes: ['LangGraph comprehension pipeline', 'Output is an animation, not a summary'], stack: 'LangGraph · Manim', href: '' },
+      { cat: 'KD005', name: 'agent-platform', paren: 'out of the factory', when: '2026', hue: .3, chord: [220, 277.2, 329.6, 440], desc: 'A multi-agent framework pulled out of production work and open-sourced.', diagram: 'orchestrator ─▶ agent ─▶ tools\n      │         agent ─▶ tools\n      └──────── agent ─▶ tools', notes: ['Extracted from a production multi-agent system', 'Open-sourced so it works outside manufacturing'], stack: 'Python · multi-agent', href: '' },
+      { cat: 'KD006', name: 'wolf den', paren: "who's lying", when: '2026', hue: .7, chord: [164.8, 196, 246.9, 329.6], desc: 'A social deduction game where LLM agents bluff, accuse and vote each other out.', diagram: 'night ─▶ agents scheme\n day  ─▶ accuse ─▶ vote ─▶ eliminate', notes: ['Hidden roles, played entirely by agents', 'Runs in containers'], stack: 'Supabase · Azure OpenAI · Podman', href: '' },
+      { cat: 'KD007', name: 'lumen', paren: 'learning rust out loud', when: '2026', hue: .95, chord: [174.6, 220, 261.6, 349.2], desc: 'A generative-art language in Rust, targeting WebAssembly so programs draw in the browser.', diagram: 'source ─▶ lexer ─▶ parser ─▶ eval\n                              │\n                        wasm ─▶ canvas', notes: ['A language, built to learn the language'], stack: 'Rust · WASM · Next.js', href: '' },
+      { cat: 'KD008', name: 'weight edits', paren: 'measure it first', when: 'nov 2026', hue: .15, chord: [130.8, 196, 246.9, 329.6], desc: 'Before trusting a weight edit to a small model, measure the bug it claims to fix.', diagram: 'baseline ─▶ measure bug\nedited   ─▶ measure bug ─▶ compare', notes: ['CPU-only, small models', 'Written up on dev.to'], stack: 'Python · evals', href: 'https://dev.to/krishanu_das/before-trusting-a-weight-edit-i-measured-the-bug-it-fixes-401f' },
+    ];
+    const D = [['kick', 'kick'], ['clap', 'clap'], ['hat', 'hat'], ['open', 'open hat'], ['sub', 'sub'], ['stab', 'stab'], ['vox', 'vox chop'], ['riser', 'riser']];
+    const st = this.state || {}, sel = st.sel ?? 0, lit = st.lit ?? -1;
+    const hsl = (h, l) => 'hsl(' + Math.round(h * 360) + ' 95% ' + l + '%)';
+    const hit = (i, kind, w) => () => {
+      if (w) { this.play('chord', w.chord); this.setState({ sel: i, lit: i }); } else { this.play(kind); this.setState({ lit: i }); }
+      clearTimeout(this._lt); this._lt = setTimeout(() => this.setState({ lit: -1 }), 220);
+      if (this.props.onHit) this.props.onHit(w ? w.hue : null);
+    };
+    const pads = W.map((w, i) => ({ cat: w.cat, label: w.name, aria: 'Play ' + w.name, on: i === sel ? 'true' : 'false', bg: hsl(w.hue, i === lit ? 70 : i === sel ? 58 : 42), edge: hsl(w.hue, 18), ink: '#0A0A0C', glow: i === lit ? '60px' : i === sel ? '26px' : '0px', z: i === lit ? '-8px' : '0px', hit: hit(i, null, w) }))
+      .concat(D.map(([k, label], j) => { const i = 8 + j; return { cat: j < 4 ? 'DRUM' : 'FX', label, aria: 'Play ' + label, on: 'false', bg: i === lit ? '#FFFFFF' : '#2A2A31', edge: '#0C0C0F', ink: i === lit ? '#0A0A0C' : '#C9C6D2', glow: i === lit ? '50px' : '0px', z: i === lit ? '-8px' : '0px', hit: hit(i, k, null) }; }));
+    if (!this._sr) {
+      this._sr = (el) => { this.stage = el; };
+      this._tilt = (e) => { const s = this.stage; if (!s) return; const b = s.getBoundingClientRect(); s.style.setProperty('--tx', ((e.clientX - b.left) / b.width - .5).toFixed(3)); s.style.setProperty('--ty', ((e.clientY - b.top) / b.height - .5).toFixed(3)); };
+    }
+    const c = W[sel];
+    return { pads, cur: { ...c, hasLink: !!c.href }, status: this.ac ? 'SOUND ON' : 'TAP A PAD', stageRef: this._sr, tilt: this._tilt };
+  }
+}
+</script>
+</body>
+</html>

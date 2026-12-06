@@ -2,7 +2,7 @@ import { useEffect, type RefObject } from 'react';
 import VS from './fullscreen.vert';
 import SCENE from './tunnel.scene.frag';
 import POST from './tunnel.post.frag';
-import { BEAT, now, onTunnel, tunnel } from './bus';
+import { BEAT, HUE_BASE, HUE_IDLE, now, onTunnel, tunnel } from './bus';
 import { whenIdle } from '@/lib/motion';
 
 /** Post-pass cell size in CSS px per mode: LED dots, ASCII glyphs, ink halftone. */
@@ -17,8 +17,9 @@ const MAX_STEPS = 3;
 const STILL_T = 11.3;
 /** Freeze the still frame just after a beat, when the walls are lit. */
 const STILL_K = 0.1;
+/** Per-frame easing for the pointer camera steer and the hue (from the reference site). */
 const LERP = 0.06;
-const IDLE_POINTER_S = 3;
+const HUE_LERP = 0.04;
 
 export function useTunnel(ref: RefObject<HTMLCanvasElement | null>, reduced: boolean) {
   useEffect(() => {
@@ -89,7 +90,8 @@ function start(cv: HTMLCanvasElement, reduced: boolean): () => void {
   setGl('on');
 
   const t0 = now();
-  const ptr = { x: 0, y: 0, tx: 0, ty: 0, at: -1e9 };
+  const ptr = { x: 0, y: 0, tx: 0, ty: 0 };
+  let hue = tunnel.hueT;
   let gw = 0;
   let gh = 0;
   let dpr = 1;
@@ -129,10 +131,12 @@ function start(cv: HTMLCanvasElement, reduced: boolean): () => void {
       gl.bindFramebuffer(gl.FRAMEBUFFER, fb);
       gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
     }
-    // K: seconds since the last pulse, either the beat on the 120 BPM grid (as in the reel) or an explicit one.
+    // K: seconds since the last pulse, either the beat on the 120 BPM grid or an explicit hit.
     const t = now();
-    const since = t - tunnel.pulseAt;
-    const K = still ? STILL_K : Math.min(t % BEAT, since >= 0 ? since : Infinity);
+    const since = t - tunnel.hit;
+    const K = still ? STILL_K : Math.min(t % BEAT, since);
+    if (since > HUE_IDLE) tunnel.hueT = HUE_BASE + tunnel.scroll * 0.5;
+    hue = still ? tunnel.hueT : hue + (tunnel.hueT - hue) * HUE_LERP;
 
     gl.bindFramebuffer(gl.FRAMEBUFFER, fb);
     gl.viewport(0, 0, gw, gh);
@@ -141,7 +145,7 @@ function start(cv: HTMLCanvasElement, reduced: boolean): () => void {
     gl.uniform1f(u1.T, T);
     gl.uniform1f(u1.S, still ? 0 : tunnel.scroll);
     gl.uniform1f(u1.K, K);
-    gl.uniform1f(u1.HUE, tunnel.hue + T * 0.01);
+    gl.uniform1f(u1.HUE, hue);
     gl.uniform2f(u1.M, ptr.x, ptr.y);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
 
@@ -173,10 +177,6 @@ function start(cv: HTMLCanvasElement, reduced: boolean): () => void {
       }
     } else misses = 0;
     const T = now() - t0;
-    if (now() - ptr.at > IDLE_POINTER_S) {
-      ptr.tx = Math.sin(T * 0.4) * 0.3;
-      ptr.ty = Math.cos(T * 0.33) * 0.18;
-    }
     ptr.x += (ptr.tx - ptr.x) * LERP;
     ptr.y += (ptr.ty - ptr.y) * LERP;
     draw(T, false);
@@ -201,10 +201,8 @@ function start(cv: HTMLCanvasElement, reduced: boolean): () => void {
     if (reduced && !lost) draw(STILL_T, true);
   };
   const onPointer = (e: PointerEvent) => {
-    if (e.pointerType === 'touch') return;
-    ptr.tx = (e.clientX / window.innerWidth - 0.5) * 0.6;
-    ptr.ty = (e.clientY / window.innerHeight - 0.5) * 0.36;
-    ptr.at = now();
+    ptr.tx = e.clientX / window.innerWidth - 0.5;
+    ptr.ty = e.clientY / window.innerHeight - 0.5;
   };
   const onLost = (e: Event) => {
     e.preventDefault();

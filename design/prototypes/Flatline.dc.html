@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Flatline — the visitor is the signal</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet><style>body{margin:0}</style></helmet>
+<div aria-hidden="true" style="position: relative; width: 100%; height: 100%; overflow: hidden">
+<canvas ref="{{cref}}" style="display: block; width: 100%; height: 100%"></canvas>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"mode":{"editor":"enum","options":["led","acid","ink"],"default":"acid"},"word":{"editor":"text","default":"krishanu"},"$preview":{"width":1200,"height":760}}'>
+class Component extends DCLogic {
+  componentDidMount() {
+    const cv = this.cv; if (!cv) return;
+    const g = cv.getContext('2d'); if (!g) return;
+    const COLS = 150, ROWS = 64;
+    const hist = Array.from({ length: ROWS }, () => ({ x: .5, e: 0 }));
+    const st = { px: .5, py: .5, lx: .5, ly: .5, e: 0, form: 0, t0: performance.now(), mx: 0, my: 0, still: 0 };
+    let mask = null, maskWord = '';
+    const buildMask = (word) => {
+      const o = document.createElement('canvas'); o.width = COLS; o.height = ROWS; const c = o.getContext('2d');
+      c.fillStyle = '#000'; c.fillRect(0, 0, COLS, ROWS); c.fillStyle = '#fff'; c.textAlign = 'center'; c.textBaseline = 'middle';
+      c.font = '900 ' + Math.floor(ROWS * .62) + 'px Inter, Arial, sans-serif'; c.fillText(word, COLS / 2, ROWS * .52, COLS * .94);
+      const d = c.getImageData(0, 0, COLS, ROWS).data; mask = new Float32Array(COLS * ROWS);
+      for (let i = 0; i < COLS * ROWS; i++) mask[i] = d[i * 4] / 255; maskWord = word;
+    };
+    this._pm = (e) => { const r = cv.getBoundingClientRect(); st.px = (e.clientX - r.left) / r.width; st.py = (e.clientY - r.top) / r.height; };
+    window.addEventListener('pointermove', this._pm);
+    const PAL = {
+      led: (h, z) => 'rgba(' + (255) + ',' + Math.round(197 - h * 150) + ',' + Math.round(61 + h * 75) + ',' + (.25 + .75 * z) + ')',
+      acid: (h, z, x, t) => 'hsla(' + Math.round((x * 220 + h * 160 + t * 30) % 360) + ',100%,' + Math.round(50 + h * 20) + '%,' + (.2 + .8 * z) + ')',
+      ink: (h, z) => 'rgba(10,10,10,' + (.15 + .85 * z) + ')'
+    };
+    const BG = { led: '#050505', acid: '#0A0210', ink: '#F2F1ED' };
+    const loop = () => {
+      const word = this.props.word ?? 'krishanu'; if (word !== maskWord) buildMask(word);
+      const mode = this.props.mode ?? 'acid', dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const W = cv.clientWidth, H = cv.clientHeight; if (cv.width !== W * dpr) { cv.width = W * dpr; cv.height = H * dpr; }
+      g.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const t = (performance.now() - st.t0) / 1000;
+      const v = Math.hypot(st.px - st.lx, st.py - st.ly); st.lx = st.px; st.ly = st.py;
+      st.e = Math.min(1, st.e * .94 + v * 9);
+      st.still = v < .002 ? st.still + 1 : 0;
+      st.form += ((st.still > 40 ? 1 : 0) - st.form) * (st.still > 40 ? .03 : .12);
+      hist.pop(); hist.unshift({ x: st.px, e: st.e });
+      st.mx += ((st.px - .5) - st.mx) * .05; st.my += ((st.py - .5) - st.my) * .05;
+      g.fillStyle = BG[mode] || BG.acid; g.fillRect(0, 0, W, H);
+      const pal = PAL[mode] || PAL.acid;
+      const f = W * 2, z0 = 1.2, horizon = H * (.32 + st.my * .15), camY = .55 - st.my * .25;
+      for (let r = ROWS - 1; r >= 0; r--) {
+        const z = z0 + r * .07, hr = hist[Math.min(r * 1, ROWS - 1)], depth = 1 - r / ROWS;
+        const sz = Math.max(.6, 3.2 * (1.6 / (z + .4)));
+        for (let c = 0; c < COLS; c++) {
+          const x = (c / (COLS - 1) - .5) * 3.2 + st.mx * .8 * (r / ROWS);
+          const wave = Math.sin(c * .18 + t * 2.2 + r * .35) * .05 * (.3 + hr.e) + Math.exp(-Math.pow((c / COLS - hr.x) * 9, 2)) * hr.e * .55;
+          const m = mask ? mask[(ROWS - 1 - r) * COLS + c] : 0;
+          const hgt = wave * (1 - st.form * .7) + m * .38 * st.form + Math.sin(t * 3 + c * .3) * .01 * m * st.form;
+          const sx = W / 2 + x * f / (z + 1.6) * .5, sy = horizon + (camY - hgt) * f / (z + 1.6) * .5;
+          if (sx < -4 || sx > W + 4) continue;
+          g.fillStyle = pal(Math.min(1, hgt * 2.2), depth, c / COLS, t);
+          g.fillRect(sx, sy, sz, sz);
+        }
+      }
+      this._raf = requestAnimationFrame(loop);
+    };
+    loop();
+  }
+  componentWillUnmount() { cancelAnimationFrame(this._raf); window.removeEventListener('pointermove', this._pm); }
+  renderVals() {
+    if (!this._cref) this._cref = (el) => { this.cv = el; };
+    return { cref: this._cref };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,3 +1,4 @@
+/* --fo: flatline opacity, 1 over the hero, 0 once the tunnel has taken over (set from scroll). */
 .stage {
   position: fixed;
   inset: 0;
@@ -18,12 +19,11 @@
 .dim {
   position: absolute;
   inset: 0;
-  opacity: 0;
-  transition: opacity 0.6s var(--ease-ui);
 }
 
 /* GPU off: a static gradient in the mode's colours. */
 .fallback {
+  opacity: calc(1 - var(--fo));
   background:
     radial-gradient(60% 50% at 50% 55%, color-mix(in srgb, var(--ac2) 32%, transparent), transparent 70%),
     radial-gradient(40% 40% at 25% 25%, color-mix(in srgb, var(--ac) 18%, transparent), transparent 70%),
@@ -31,31 +31,13 @@
     var(--bg);
 }
 
-.tunnel {
-  opacity: 0;
-  transition: opacity 0.6s var(--ease-ui);
-}
-
 .dim {
   background: #000;
+  opacity: calc((1 - var(--fo)) * var(--dim));
 }
 
 .flat {
-  opacity: 1;
-  transition: opacity 0.6s var(--ease-ui);
-}
-
-.stage[data-stage='tunnel'] .fallback,
-.stage[data-stage='tunnel'] .tunnel {
-  opacity: 1;
-}
-
-.stage[data-stage='tunnel'] .dim {
-  opacity: var(--dim);
-}
-
-.stage[data-stage='tunnel'] .flat {
-  opacity: 0;
+  opacity: var(--fo);
 }
 
 :global(html[data-gl='off']) .tunnel {

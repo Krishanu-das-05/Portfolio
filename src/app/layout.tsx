@@ -34,7 +34,7 @@ const led = localFont({
 
 export const metadata: Metadata = {
   title: site.title,
-  description: `${site.name}, ${site.role} in ${site.city}. ${site.thesis}`,
+  description: site.description,
   authors: [{ name: 'Krishanu Das' }],
 };
 

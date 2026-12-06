@@ -1,0 +1,323 @@
+.wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 36px;
+  margin-top: 40px;
+  align-items: flex-start;
+}
+
+.left,
+.info {
+  flex: 1 1 440px;
+  min-width: 0;
+}
+
+.left {
+  --tx: 0;
+  --ty: 0;
+}
+
+.stage3d {
+  height: 430px;
+  perspective: 1200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.desk {
+  transform-style: preserve-3d;
+  display: flex;
+  gap: 10px;
+  padding: 18px;
+  border-radius: 18px;
+  background: #101013;
+  box-shadow:
+    0 34px 0 #050507,
+    0 80px 110px rgba(0, 0, 0, 0.65),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  transform: rotateX(calc(34deg + var(--ty) * -10deg)) rotateZ(calc(-4deg + var(--tx) * 8deg));
+  transition: transform 0.2s;
+}
+
+.strip {
+  width: min(92px, 14vw);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 6px;
+  border-radius: 10px;
+  background: #18181d;
+  transform-style: preserve-3d;
+  transition:
+    transform 0.5s,
+    box-shadow 0.4s;
+}
+
+.strip[data-on] {
+  transform: translateZ(26px);
+  box-shadow: 0 0 40px var(--c);
+}
+
+.n {
+  font-family: var(--f-mono);
+  font-weight: 700;
+  font-size: 11px;
+  color: var(--c);
+}
+
+.fader {
+  position: relative;
+  width: 100%;
+  height: 200px;
+}
+
+.rail {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  margin-left: -1px;
+  border-radius: 2px;
+  background: #2a2a31;
+}
+
+.vu {
+  position: absolute;
+  right: 3px;
+  bottom: 0;
+  width: 5px;
+  height: 30%;
+  background: var(--c);
+  transform-origin: bottom;
+  animation: vu 1.1s steps(9) infinite alternate;
+  animation-delay: var(--d);
+  transition: height 0.4s;
+}
+
+.strip[data-on] .vu {
+  height: 95%;
+}
+
+@keyframes vu {
+  from {
+    transform: scaleY(0.35);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+/* The fader rises with a spring (Desk.dc.html). */
+.knob {
+  position: absolute;
+  left: 50%;
+  bottom: var(--lvl);
+  width: min(46px, 10vw);
+  height: 22px;
+  margin-left: calc(min(46px, 10vw) / -2);
+  border-radius: 5px;
+  box-shadow: 0 6px 0 #050507;
+  transition:
+    bottom 0.7s cubic-bezier(0.2, 0.9, 0.2, 1.2),
+    background 0.3s,
+    box-shadow 0.3s;
+}
+
+.strip[data-on] .knob {
+  box-shadow:
+    0 6px 0 #050507,
+    0 0 24px var(--c);
+}
+
+.solo {
+  width: 100%;
+  min-height: 44px;
+  border: 0;
+  border-radius: 8px;
+  padding: 8px 0;
+  background: #2a2a31;
+  color: #c9c6d2;
+  font-family: var(--f-mono);
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  box-shadow: 0 4px 0 #050507;
+  cursor: pointer;
+  transition:
+    transform 0.1s,
+    background 0.3s;
+}
+
+.solo:active {
+  transform: translateY(3px);
+}
+
+.strip[data-on] .solo {
+  background: var(--c);
+  color: #0a0a0c;
+}
+
+.mobileTitle {
+  display: none;
+}
+
+.mix {
+  width: 100%;
+  margin-top: 8px;
+  border-collapse: collapse;
+  font-family: var(--f-mono);
+  font-size: 12px;
+}
+
+.mix th,
+.mix td {
+  padding: 4px 2px;
+  font-weight: 400;
+  text-align: center;
+}
+
+.mix th:first-child {
+  width: 130px;
+  text-align: left;
+  color: var(--mut);
+}
+
+.mix thead th:first-child {
+  color: var(--mut);
+}
+
+.dot {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  vertical-align: middle;
+  transition:
+    transform 0.4s,
+    background 0.3s,
+    box-shadow 0.3s;
+}
+
+.info {
+  padding: 24px;
+}
+
+.rlab {
+  margin: 0;
+  font-family: var(--f-mono);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+}
+
+.title {
+  margin: 12px 0 0;
+  font-size: clamp(30px, 3.6vw, 52px);
+  line-height: 0.98;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+}
+
+.why {
+  max-width: 560px;
+  margin: 14px 0 0;
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--mut);
+}
+
+.evs {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ev {
+  display: flex;
+  gap: 14px;
+  align-items: baseline;
+  margin-top: 10px;
+  padding: 14px 16px;
+  animation: evin 0.45s var(--ease-ui) both;
+}
+
+@keyframes evin {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.p {
+  flex: none;
+  width: 112px;
+  font-family: var(--f-mono);
+  font-weight: 700;
+  font-size: 11px;
+}
+
+.t {
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+/* Below 768 px: a vertical list of rule buttons over the evidence cards. */
+@media (max-width: 767px) {
+  .stage3d {
+    height: auto;
+    perspective: none;
+    display: block;
+  }
+  .desk {
+    flex-direction: column;
+    gap: 6px;
+    padding: 10px;
+    transform: none;
+  }
+  .strip {
+    width: auto;
+    flex-direction: row;
+    padding: 4px;
+  }
+  .strip[data-on] {
+    transform: none;
+    box-shadow: 0 0 18px var(--c);
+  }
+  .n,
+  .fader {
+    display: none;
+  }
+  .mobileTitle {
+    display: inline;
+  }
+  .solo {
+    text-align: left;
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+  .mix th:first-child {
+    width: 112px;
+  }
+  .p {
+    width: 96px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vu {
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) and (min-width: 768px) {
+  .desk {
+    transform: rotateX(34deg) rotateZ(-4deg);
+  }
+}

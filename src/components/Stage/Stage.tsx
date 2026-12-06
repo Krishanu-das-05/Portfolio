@@ -5,18 +5,16 @@ import { setTunnel } from '@/gl/bus';
 import { useTunnel } from '@/gl/useTunnel';
 import { getMode } from '@/lib/mode';
 import { MODES } from '@/lib/modes';
-import { clamp, useReducedMotion, whenIdle } from '@/lib/motion';
+import { clamp, smoothstep, useReducedMotion, whenIdle } from '@/lib/motion';
 import { startFlatline, type FlatlineCtl } from '../Flatline/engine';
 import styles from './Stage.module.css';
 
-/** Hero scroll fraction at which the flatline hands over to the tunnel (0.6 s cross-fade in CSS). */
-const HANDOFF = 0.85;
-
 /**
- * The fixed visual layer behind the page: the Flatline (2D canvas) under the
- * hero, then one sticky WebGL tunnel for every section after it.
+ * The fixed visual layer: the Flatline (2D canvas) over the hero, cross-fading by scroll
+ * into the WebGL tunnel that sits behind every section after it. Scroll mapping from
+ * design/reference-source/site.src.html. With `hero={false}` the tunnel shows from the start.
  */
-export function Stage({ word }: { word: string }) {
+export function Stage({ word, hero = true }: { word?: string; hero?: boolean }) {
   const reduced = useReducedMotion();
   const root = useRef<HTMLDivElement>(null);
   const tunnelCv = useRef<HTMLCanvasElement>(null);
@@ -27,31 +25,35 @@ export function Stage({ word }: { word: string }) {
 
   useEffect(() => {
     const cv = flatCv.current;
-    if (!cv) return;
-    const family = getComputedStyle(document.documentElement).getPropertyValue('--font-display').trim() || "'Inter Tight'";
+    if (!hero || !word || !cv) return;
+    const html = document.documentElement;
+    const family = getComputedStyle(html).getPropertyValue('--font-display').trim() || "'Inter Tight'";
     const cancel = whenIdle(() => {
-      flat.current = startFlatline(cv, { reduced, family, word });
+      flat.current = startFlatline(cv, { reduced, family, word, onForm: (f) => (html.dataset.formed = f ? '1' : '') });
     });
     return () => {
       cancel();
       flat.current?.destroy();
       flat.current = null;
     };
-  }, [reduced, word]);
+  }, [hero, reduced, word]);
 
   useEffect(() => {
     setTunnel({ mode: MODES.indexOf(getMode()) });
+    const html = document.documentElement;
     let raf = 0;
     const update = () => {
       raf = 0;
       const vh = window.innerHeight;
       const y = window.scrollY;
-      const p = y / vh;
-      const max = document.documentElement.scrollHeight - vh;
-      root.current?.setAttribute('data-stage', p > HANDOFF ? 'tunnel' : 'hero');
-      flat.current?.setDive(clamp(p));
-      flat.current?.setActive(p < 1.05);
-      setTunnel({ visible: p > 0.5, scroll: clamp((y - vh) / Math.max(1, max - vh)) });
+      const p = hero ? clamp(y / (vh * 0.85)) : 1;
+      const fo = hero ? 1 - smoothstep(0.3, 0.85, p) : 0;
+      root.current?.style.setProperty('--fo', fo.toFixed(3));
+      html.style.setProperty('--name-in', smoothstep(0.05, 0.32, p).toFixed(3));
+      html.style.setProperty('--hint', fo > 0.5 ? '1' : '0');
+      flat.current?.setDive(smoothstep(0, 0.85, p));
+      flat.current?.setActive(fo > 0.01);
+      setTunnel({ visible: fo < 0.99, scroll: clamp(y / Math.max(1, document.documentElement.scrollHeight - vh)) });
     };
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(update);
@@ -64,14 +66,14 @@ export function Stage({ word }: { word: string }) {
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
     };
-  }, []);
+  }, [hero]);
 
   return (
-    <div ref={root} className={styles.stage} data-stage="hero" aria-hidden="true">
+    <div ref={root} className={styles.stage} style={{ ['--fo' as string]: hero ? 1 : 0 }} aria-hidden="true">
       <div className={styles.fallback} />
       <canvas ref={tunnelCv} className={styles.tunnel} />
       <div className={styles.dim} />
-      <canvas ref={flatCv} className={styles.flat} />
+      {hero && <canvas ref={flatCv} className={styles.flat} />}
     </div>
   );
 }

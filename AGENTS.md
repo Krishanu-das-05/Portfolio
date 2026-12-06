@@ -12,9 +12,15 @@ Personal portfolio for Krishanu Das. Next.js 15 static export (`out/`), TypeScri
 
 There is no ESLint: `eslint-config-next@15` only supports ESLint 9, which is deprecated. Typecheck plus build are the gates.
 
+## Design sources (`design/`)
+
+- `design/README.md` and `design/FLOW.md`: the handoff. FLOW.md is the text flow and wins over the original brief where they differ (e.g. hello is unnumbered, stem nodes are CLIENT/EDGE/COMPUTE/CACHE/STORE, the explainer route is `/notes/agent-loop`).
+- `design/prototypes/*.dc.html`: the only source of copy and data. `design/reference-source/site.src.html` is the assembled reference for behaviour and look; where it has copy that the prototypes don't, leave that copy out.
+- Tunnel shader: only the one from `krishanu-concept-reel.html` (already in `src/gl/`). Ignore `design/reference-source/tunnel.js` and any other version.
+
 ## Layout
 
-- `src/content/`: all copy as typed data. Lift strings from the design-canvas prototypes (`*.dc.html`); write nothing new.
+- `src/content/`: all copy as typed data, copied from `design/prototypes/`; write nothing new. Missing copy stays out and goes on the open-items list.
 - `src/content/site.ts` `features`: flags for anything waiting on content or a later milestone. If a flag is false, that thing stays out of the DOM.
 - `src/gl/`: tunnel shaders, ported verbatim from `krishanu-concept-reel.html`. Ring and contour masks use `smoothstep(.45,.5,abs(fract(x)-.5))`; never the inverted form.
 - `src/gl/bus.ts`: mutable tunnel state (mode, hue, pulse, scroll, visible). Components write to it; the GL loop reads it every frame.
@@ -29,4 +35,4 @@ There is no ESLint: `eslint-config-next@15` only supports ESLint 9, which is dep
 
 ## Visual checks
 
-Headless Chrome with SwiftShader is too slow to show the shaders properly (rAF stalls). Check visuals in a real browser.
+Headless Chrome with SwiftShader is too slow to show the shaders properly (rAF stalls). Use headless Chrome on the real GPU instead (`--headless=new --use-angle=d3d11 --enable-gpu --ignore-gpu-blocklist`, driven over CDP), or a real browser.

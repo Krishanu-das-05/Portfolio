@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The method — a principle desk</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;800;900&amp;family=JetBrains+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.solo{min-height:44px;width:100%;border:0;border-radius:8px;font:700 11px 'JetBrains Mono',monospace;letter-spacing:.08em;cursor:pointer;transition:transform .1s,box-shadow .3s}
+.solo:active{transform:translateY(3px)}
+.knob{transition:bottom .7s cubic-bezier(.2,.9,.2,1.2),background .3s,box-shadow .3s}
+@keyframes vu{from{transform:scaleY(.15)}to{transform:scaleY(1)}}.vu{transform-origin:bottom;animation:vu .5s ease-in-out infinite alternate}
+.ev{transition:opacity .4s,transform .5s cubic-bezier(.2,.9,.2,1),border-color .3s}
+.dot{transition:transform .4s,background .3s,box-shadow .3s}
+</style>
+</helmet>
+<div ref="{{stageRef}}" onPointerMove="{{tilt}}" style="color: var(--fg, #F5F1E6); font-family: 'Inter Tight', sans-serif; --tx: 0; --ty: 0">
+<div style="display: flex; flex-wrap: wrap; gap: 36px; align-items: flex-start">
+
+<div style="flex: 1 1 520px; min-width: 0">
+<div style="height: 440px; perspective: 1200px; display: flex; align-items: center; justify-content: center">
+<div style="transform-style: preserve-3d; transform: rotateX(calc(34deg + var(--ty) * -10deg)) rotateZ(calc(-4deg + var(--tx) * 8deg)); transition: transform .2s">
+<div style="display: flex; gap: 10px; padding: 18px; border-radius: 18px; background: #101013; box-shadow: 0 34px 0 #050507, 0 80px 110px rgba(0,0,0,.65), inset 0 0 0 1px rgba(255,255,255,.08); transform-style: preserve-3d">
+<sc-for list="{{chans}}" as="c" hint-placeholder-count="5">
+<div style="width: 92px; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 12px 8px; border-radius: 10px; background: #18181D; box-shadow: 0 0 40px {{c.glow}}; transform: translateZ({{c.z}}); transition: transform .5s, box-shadow .4s">
+<span style="font: 700 11px 'JetBrains Mono', monospace; color: {{c.col}}">{{c.n}}</span>
+<div style="position: relative; width: 100%; height: 200px">
+<span style="position: absolute; left: 50%; top: 0; bottom: 0; width: 3px; margin-left: -1px; background: #2A2A31; border-radius: 2px"></span>
+<span class="vu" style="position: absolute; right: 4px; bottom: 0; width: 5px; height: {{c.vu}}; background: {{c.col}}; animation-delay: {{c.d}}"></span>
+<span class="knob" style="position: absolute; left: 50%; bottom: {{c.lvl}}; width: 46px; height: 22px; margin-left: -23px; border-radius: 5px; background: {{c.knob}}; box-shadow: 0 6px 0 #050507, 0 0 24px {{c.glow}}"></span>
+</div>
+<button class="solo" onClick="{{c.pick}}" aria-pressed="{{c.on}}" aria-label="{{c.aria}}" style="background: {{c.btn}}; color: {{c.btnInk}}; box-shadow: 0 4px 0 #050507">{{c.btnText}}</button>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+<div style="margin-top: 8px; font: 400 12px 'JetBrains Mono', monospace">
+<div style="display: flex; align-items: center; gap: 4px; padding: 4px 0"><span style="width: 150px; flex: none; color: var(--mut, #B0AA9C)">THE MIX</span><sc-for list="{{chans}}" as="c" hint-placeholder-count="5"><span style="flex: 1; text-align: center; color: {{c.col}}">{{c.n}}</span></sc-for></div>
+<sc-for list="{{matrix}}" as="m" hint-placeholder-count="8"><div style="display: flex; align-items: center; gap: 4px; padding: 4px 0"><span style="width: 150px; flex: none; color: var(--mut, #B0AA9C)">{{m.p}}</span><sc-for list="{{m.cells}}" as="x" hint-placeholder-count="5"><span style="flex: 1; display: flex; justify-content: center"><span class="dot" style="width: 12px; height: 12px; border-radius: 50%; background: {{x.bg}}; box-shadow: 0 0 14px {{x.glow}}; transform: scale({{x.s}})"></span></span></sc-for></div></sc-for>
+</div>
+</div>
+
+<div style="flex: 1 1 440px; min-width: 0">
+<div style="font: 700 12px 'JetBrains Mono', monospace; letter-spacing: .14em; color: var(--ac, #C6FF3D)">{{cur.label}}</div>
+<h3 style="margin: 12px 0 0; font-size: 46px; line-height: .98; font-weight: 900; letter-spacing: -.03em">{{cur.title}}</h3>
+<p style="margin: 14px 0 0; font-size: 18px; line-height: 1.55; color: var(--mut, #B0AA9C)">{{cur.why}}</p>
+<div style="display: flex; flex-direction: column; gap: 10px; margin-top: 22px">
+<sc-for list="{{cur.ev}}" as="e" hint-placeholder-count="4">
+<div class="ev" style="padding: 14px 16px; border: 1px solid var(--line, #333); border-left: 0; background: var(--pan, rgba(0,0,0,.5)); display: flex; gap: 14px; align-items: baseline; transform: translateX({{e.x}}); transition-delay: {{e.d}}">
+<span style="flex: none; width: 112px; font: 700 11px 'JetBrains Mono', monospace; color: {{cur.col}}">{{e.p}}</span>
+<span style="font-size: 16px; line-height: 1.45">{{e.t}}</span>
+</div>
+</sc-for>
+</div>
+</div>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1180,"height":760}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const C = ['#C6FF3D', '#FF3DF2', '#3DE0FF', '#FFC53D', '#FF7A3D'];
+    const P = [
+      { n: 'P1', short: 'MEASURE', title: 'Measure before you trust.', why: 'A model, a query or an estimate is a claim until something checks it. I build the check first.',
+        ev: [['FACTORYMIND', 'The golden set came from the engineers who had solved the problems: ~100 common and ~50 rare scenarios.'], ['WEIGHT EDITS', 'Measured the bug on the base model before trusting the edit that claims to fix it.'], ['HARNESS LAB', 'Same tasks, same model, different harness, scored by evals. One variable at a time.'], ['URL SHORTENER', 'Cross-checked the estimates: writes came out higher than reads in a read-heavy system, so the maths was wrong.']] },
+      { n: 'P2', short: 'RIGHT-SIZE', title: 'Match complexity to the real numbers.', why: 'Scale I can measure decides the design, not scale I can imagine.',
+        ev: [['URL SHORTENER', '~290 creates a second: one Postgres sequence, no ID ranges. 1.37 TB a year: one database, no sharding.'], ['FACTORYMIND', 'A dashboard doesn’t need live queries: a 30-minute sync into Delta, 11 tables in ~75 s.'], ['TORQUE PIPELINE', '4M+ events, loaded by watermark: only what is new, never a full reprocess.'], ['QUERYPILOT', 'Shipped, then frozen. Done beats padded.']] },
+      { n: 'P3', short: 'CONTAIN', title: 'Bound the blast radius.', why: 'Agents act. Assume one will do the wrong thing, and decide in advance how far the damage can go.',
+        ev: [['FACTORYMIND', 'A four-tier governance gate decides what an agent may do alone and what needs a human.'], ['FACTORYMIND', 'Every generated SQL query is checked and corrected before it reaches the database.'], ['HARNESS LAB', 'Every model call goes through one spend-capped key. Safety is its own swappable subsystem.'], ['QUERYPILOT', 'Public demo runs on synthetic data only; credentials rotated after deploy.']] },
+      { n: 'P4', short: 'REPLAY', title: 'Make every step visible.', why: 'If I can’t replay how an answer was made, I can’t fix it when it’s wrong.',
+        ev: [['FACTORYMIND', 'Langfuse traces every agent step, so a bad answer leads back to the retrieval or query behind it.'], ['FACTORYMIND', 'The investigation agent shows the torque curves it looked at, not just its verdict.'], ['HARNESS LAB', 'Each run is logged step by step so harnesses can be compared side by side.'], ['URL SHORTENER', 'A 302, not a 301: browsers cache 301s, and cached clicks vanish from analytics.']] },
+      { n: 'P5', short: 'DOUBT', title: 'Distrust the first idea.', why: 'My first answer is usually the obvious one. I write down where it broke.',
+        ev: [['URL SHORTENER', 'Hashing the URL looked clean, until two users with different expiries shared one record.'], ['FACTORYMIND', 'LLM-as-judge was the first scorer. Its cost per response moved scoring to people.'], ['RATE LIMITER', 'Wrote up the design as the mistakes I made along the way.'], ['ASYNC NOTES', 'An async def with one sync SDK call inside freezes every request on the loop.']] }
+    ];
+    const st = this.state || {}, sel = st.sel ?? 0, cur = P[sel];
+    const chans = P.map((p, i) => ({ n: p.n, col: C[i], aria: 'Solo principle: ' + p.title, on: i === sel ? 'true' : 'false', btn: i === sel ? C[i] : '#2A2A31', btnInk: i === sel ? '#0A0A0C' : '#C9C6D2', btnText: i === sel ? 'SOLO' : p.short,
+      knob: i === sel ? C[i] : '#C9C6D2', glow: i === sel ? C[i] : 'transparent', lvl: i === sel ? '160px' : (40 + i * 13) + 'px', vu: i === sel ? '95%' : '30%', z: i === sel ? '26px' : '0px', d: (-i * .13).toFixed(2) + 's', pick: () => this.setState({ sel: i }) }));
+    const projects = ['FACTORYMIND', 'HARNESS LAB', 'URL SHORTENER', 'QUERYPILOT', 'TORQUE PIPELINE', 'WEIGHT EDITS', 'RATE LIMITER', 'ASYNC NOTES'];
+    const matrix = projects.map((p) => ({ p: p.toLowerCase(), cells: P.map((pr, i) => { const has = pr.ev.some((e) => e[0] === p); return { bg: has ? (i === sel ? C[i] : 'rgba(255,255,255,.55)') : 'rgba(255,255,255,.08)', glow: has && i === sel ? C[i] : 'transparent', s: has && i === sel ? 1.35 : has ? 1 : .55 }; }) }));
+    if (!this._sr) {
+      this._sr = (el) => { this.stage = el; };
+      this._tilt = (e) => { const s = this.stage; if (!s) return; const b = s.getBoundingClientRect(); s.style.setProperty('--tx', ((e.clientX - b.left) / b.width - .5).toFixed(3)); s.style.setProperty('--ty', ((e.clientY - b.top) / b.height - .5).toFixed(3)); };
+    }
+    return { chans, matrix, cur: { label: cur.n + ' · SOLOED · EVIDENCE ACROSS THE WORK', title: cur.title, why: cur.why, col: C[sel], ev: cur.ev.map(([p, t], j) => ({ p, t, x: '0px', d: (j * .07).toFixed(2) + 's' })) }, stageRef: this._sr, tilt: this._tilt };
+  }
+}
+</script>
+</body>
+</html>
