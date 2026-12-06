@@ -14,7 +14,7 @@ export function Hello({ data }: { data: SectionData }) {
       <a className={`${styles.mail} glass`} href={`mailto:${site.email}`}>
         {site.email}
       </a>
-      <div className={styles.links}>
+      <div className={styles.links} data-avoid-np>
         {site.links.map((l) => (
           <a key={l.href} className={`${styles.tb} glass`} href={l.href} rel="me noopener">
             {l.label}

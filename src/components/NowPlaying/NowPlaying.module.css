@@ -12,6 +12,11 @@
   text-overflow: ellipsis;
   opacity: 0.92;
   pointer-events: none;
+  transition: opacity 0.4s var(--ease-ui);
+}
+
+.now[data-hidden] {
+  opacity: 0;
 }
 
 .now b {

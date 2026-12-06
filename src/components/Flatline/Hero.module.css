@@ -106,10 +106,11 @@
   box-shadow: 0 0 12px var(--c);
 }
 
+/* Upper right, in the open landscape above the text, so it never meets the path line. */
 .cue {
   position: absolute;
-  right: 5vw;
-  bottom: calc(var(--np-h) + 7vh);
+  right: 3vw;
+  top: 30vh;
   font: 700 11px var(--f-mono);
   letter-spacing: 0.3em;
   writing-mode: vertical-rl;

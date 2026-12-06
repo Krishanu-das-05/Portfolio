@@ -1,5 +1,5 @@
 .hello {
-  padding-bottom: 16vh;
+  padding-bottom: calc(26vh + 60px);
 }
 
 .wall {
