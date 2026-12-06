@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Deep tracks — seven beats per build</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;800;900&amp;family=JetBrains+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.tb{min-height:44px;padding:0 18px;border:1px solid var(--line,#333);font:700 12px 'JetBrains Mono',monospace;letter-spacing:.08em;cursor:pointer}
+.bt{min-height:44px;flex:1;min-width:90px;border:0;background:transparent;color:inherit;cursor:pointer;text-align:left;padding:10px 0 0;font:700 11px 'JetBrains Mono',monospace;letter-spacing:.06em}
+.card{transition:transform .8s cubic-bezier(.2,.9,.2,1),opacity .6s,filter .6s}
+</style>
+</helmet>
+<div style="color: var(--fg, #F5F1E6); font-family: 'Inter Tight', sans-serif">
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between">
+<div role="group" aria-label="Track" style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{tabs}}" as="t" hint-placeholder-count="2"><button class="tb" onClick="{{t.pick}}" aria-pressed="{{t.on}}" style="background: {{t.bg}}; color: {{t.fg}}">{{t.label}}</button></sc-for></div>
+<div style="display: flex; gap: 8px"><button class="tb" onClick="{{prev}}" aria-label="Previous beat" style="background: transparent; color: var(--fg, #F5F1E6)">◀</button><button class="tb" onClick="{{next}}" aria-label="Next beat" style="background: var(--ac, #C6FF3D); color: #0A0A0C; border-color: var(--ac, #C6FF3D)">NEXT BEAT ▶</button></div>
+</div>
+
+<div style="position: relative; display: flex; margin-top: 28px; border-top: 2px solid var(--line, #333)">
+<div aria-hidden="true" style="position: absolute; top: -2px; left: 0; height: 2px; width: {{prog}}; background: var(--ac, #C6FF3D); transition: width .7s cubic-bezier(.2,.9,.2,1)"></div>
+<sc-for list="{{beats}}" as="b" hint-placeholder-count="7"><button class="bt" onClick="{{b.pick}}" aria-pressed="{{b.on}}" style="color: {{b.col}}">{{b.n}} {{b.name}}</button></sc-for>
+</div>
+
+<div style="position: relative; height: 430px; margin-top: 24px; perspective: 1400px">
+<sc-for list="{{cards}}" as="c" hint-placeholder-count="3">
+<div class="card" style="position: absolute; inset: 0; transform: {{c.tf}}; opacity: {{c.op}}; filter: blur({{c.blur}}); z-index: {{c.z}}; pointer-events: {{c.pe}}; padding: 34px; box-sizing: border-box; background: var(--pan, rgba(6,6,6,.85)); border: 1px solid {{c.edge}}; display: flex; flex-wrap: wrap; gap: 28px; overflow: hidden">
+<div style="flex: 1 1 420px; min-width: 0">
+<div style="font: 700 12px 'JetBrains Mono', monospace; letter-spacing: .14em; color: var(--ac, #C6FF3D)">{{c.n}} · {{c.name}}</div>
+<div style="margin-top: 12px; font-size: 38px; line-height: 1.02; font-weight: 900; letter-spacing: -.02em">{{c.head}}</div>
+<ul style="margin: 18px 0 0; padding: 0; list-style: none">
+<sc-for list="{{c.pts}}" as="p" hint-placeholder-count="3"><li style="padding: 9px 0; border-bottom: 1px dashed var(--line, #333); font-size: 16.5px; line-height: 1.5"><span style="font-family: 'JetBrains Mono', monospace; color: var(--ac2, #FF3DF2)">› </span>{{p}}</li></sc-for>
+</ul>
+</div>
+<sc-if value="{{c.hasArt}}" hint-placeholder-val="{{ false }}"><pre aria-hidden="true" style="flex: 1 1 360px; min-width: 0; margin: 0; align-self: center; padding: 22px; border: 1px solid var(--line, #333); font: 400 12.5px/1.5 'JetBrains Mono', monospace; color: var(--ac, #C6FF3D); overflow: hidden">{{c.art}}</pre></sc-if>
+</div>
+</sc-for>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1180,"height":620}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const NAMES = ['PROBLEM', 'NUMBERS', 'OPTIONS', 'DECISION', 'EVIDENCE', 'WHAT BROKE', 'WHAT NEXT'];
+    const T = {
+      fm: { label: 'FACTORYMIND · KD001', beats: [
+        ['When a screw comes out not-OK, someone has to find out why.', ['Engineers investigated tightening failures by hand.', 'The answer was buried in millions of torque readings and plant documents.', 'The goal: agents do the first pass, people make the call.']],
+        ['The scale of it.', ['4M+ torque events in the pipeline', '~150 golden questions: ~100 common, ~50 rare', '9 operator personas · 4 governance tiers']],
+        ['Three forks in the road.', ['Dashboard: query Postgres live, a foreign catalog, or a synced copy?', 'SQL: run what the model writes, or check it first?', 'Evals: let an LLM judge, or let people score?']],
+        ['What I built.', ['LangGraph orchestrates; MCP servers expose the tools', 'GraphRAG over plant knowledge, pgvector over documents', 'Text-to-SQL behind a validator, a four-tier gate, Langfuse on every step'], 'torque ─▶ lakebase ─▶ LangGraph\n                       │ GraphRAG · pgvector\n                       │ text→SQL ─▶ validator\n                       ▼\n              4-tier gate ─▶ engineer\n\n        every step traced in Langfuse'],
+        ['Did it work?', ['€3M in direct savings', 'Downtime and rework: 14% → 9%', 'Found two failure modes that ran across the whole plant', '2nd place, MO Digital Innovation Awards 2026']],
+        ['Where I got it wrong.', ['Built the dashboard against dev tables while the real engagement data lived in prod.', 'Most dev alerts had no hall attached, so every query needed a filter before the numbers meant anything.']],
+        ['What came next.', ['Rebuilt the UI into configurable sections; the existing backend moved onto it within two weeks.', 'Evaluated Databricks Agent Bricks as a place to host it.']]
+      ] },
+      url: { label: 'URL SHORTENER · B1', beats: [
+        ['Long link in, short link out.', ['Every link has an owner, an expiry and click analytics.', 'POST /urls returns 201; GET /{shortCode} redirects.']],
+        ['Derive, then cross-check.', ['250M clicks a day ≈ 2,900 RPS', '25M creates a day ≈ 290 RPS', '~150 B a record ≈ 1.37 TB a year · redirects in 100–200 ms']],
+        ['How do you make a code?', ['Hash the long URL', 'Random strings, retry on collision', 'A counter, encoded in Base62', '…and: one database sequence, or hand out ID ranges?']],
+        ['What I chose.', ['A counter from a Postgres sequence, encoded in Base62', 'Stateless app servers behind a load balancer; Redis for hot codes', 'A 302 redirect, so every click is counted'], 'client ─▶ LB ─▶ app servers ─▶ Redis\n                     │\n                     └──▶ Postgres\n                          urls · url_seq\n\n  id 21 ─▶ base62 ─▶ sho.rt/21'],
+        ['Why it holds.', ['62⁷ ≈ 3.5 trillion codes: 380+ years at 9.1B links a year', 'One sequence handles ~290 creates a second', '1.37 TB a year fits one well-provisioned database: no sharding']],
+        ['Where I got it wrong.', ['Hashing first: two users shortening one URL with different expiries share a record.', 'My first write estimate came out higher than reads in a read-heavy system.']],
+        ['What I’d revisit.', ['Sequential codes are guessable: obfuscate the IDs', 'A purge job for expired links, with cache TTLs no longer than the expiry', 'An explicit eviction policy, likely LRU']]
+      ] }
+    };
+    const st = this.state || {}, k = st.k || 'fm', b = Math.max(0, Math.min(6, st.b ?? 0)), tr = T[k];
+    const go = (i) => this.setState({ b: Math.max(0, Math.min(6, i)) });
+    const tabs = Object.keys(T).map((id) => ({ label: T[id].label, on: id === k ? 'true' : 'false', bg: id === k ? 'var(--fg, #F5F1E6)' : 'transparent', fg: id === k ? 'var(--bg, #050505)' : 'var(--fg, #F5F1E6)', pick: () => this.setState({ k: id, b: 0 }) }));
+    const beats = NAMES.map((name, i) => ({ n: '0' + (i + 1), name, on: i === b ? 'true' : 'false', col: i <= b ? 'var(--fg, #F5F1E6)' : 'var(--mut, #777)', pick: () => go(i) }));
+    const cards = tr.beats.map(([head, pts, art], i) => {
+      const d = i - b;
+      return { n: '0' + (i + 1), name: NAMES[i], head, pts, art: art || '', hasArt: !!art, z: 20 - Math.abs(d), pe: d === 0 ? 'auto' : 'none', edge: d === 0 ? 'var(--ac, #C6FF3D)' : 'var(--line, #333)',
+        tf: d === 0 ? 'none' : d > 0 ? 'translateZ(' + (-d * 140) + 'px) translateY(' + (-d * 28) + 'px) rotateX(8deg)' : 'translateZ(160px) translateY(120%) rotateX(-30deg)',
+        op: d === 0 ? 1 : d > 0 && d < 4 ? Math.max(.15, .6 - d * .15) : 0, blur: d === 0 ? '0px' : Math.min(6, Math.abs(d) * 2) + 'px' };
+    });
+    return { tabs, beats, cards, prog: ((b + 1) / 7 * 100).toFixed(1) + '%', prev: () => go(b - 1), next: () => go(b + 1) };
+  }
+}
+</script>
+</body>
+</html>

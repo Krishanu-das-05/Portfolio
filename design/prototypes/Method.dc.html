@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Krishanu Das — five rules, applied everywhere</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;800;900&amp;family=Doto:wght@900&amp;family=JetBrains+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:var(--ac)}a:hover{color:var(--ac2)}
+.led{--bg:#050505;--fg:#F5F1E6;--mut:#B0AA9C;--pan:rgba(6,6,6,.8);--line:rgba(255,255,255,.14);--ac:#FFC53D;--ac2:#FF2E88}
+.acid{--bg:#0A0210;--fg:#FFF3E6;--mut:#DCCBE8;--pan:rgba(12,3,22,.78);--line:rgba(255,255,255,.2);--ac:#C6FF3D;--ac2:#FF3DF2}
+.ink{--bg:#F2F1ED;--fg:#0A0A0A;--mut:#4A4944;--pan:rgba(242,241,237,.9);--line:rgba(0,0,0,.18);--ac:#0A0A0A;--ac2:#0A0A0A}
+.mono{font-family:'JetBrains Mono',monospace}.lbl{font:700 12px 'JetBrains Mono',monospace;letter-spacing:.16em;color:var(--ac)}
+.glass{background:var(--pan);border:1px solid var(--line);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.h2{margin:12px 0 0;font-size:clamp(44px,5.5vw,76px);font-weight:900;letter-spacing:-.04em;line-height:.92}
+.mb{min-height:44px;padding:0 16px;border:0;font:700 12px 'JetBrains Mono',monospace;letter-spacing:.1em;cursor:pointer}
+@keyframes cyc{to{transform:translateY(-100%)}}@keyframes blink{50%{opacity:0}}
+.cur{display:inline-block;width:.5em;height:1em;background:currentColor;vertical-align:-.1em;animation:blink 1s steps(1) infinite}
+.rule{transition:color .3s}.rule:hover{color:var(--ac)}
+</style>
+</helmet>
+<div class="{{mode}}" ref="{{rootRef}}" style="position: relative; background: var(--bg); color: var(--fg); font-family: 'Inter Tight', sans-serif; --prog: 0%">
+
+<header style="position: sticky; top: 0; z-index: 10; padding: 14px 24px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; pointer-events: none">
+<a href="#top" class="mono glass" style="pointer-events: auto; padding: 12px 16px; color: var(--fg); text-decoration: none; font-weight: 700">krishanu (real data)</a>
+<nav class="mono glass" style="pointer-events: auto; display: flex; flex-wrap: wrap; gap: 4px 18px; padding: 12px 16px; font-size: 13px"><a href="#method" style="color: var(--fg); text-decoration: none">method</a><a href="#tracks" style="color: var(--fg); text-decoration: none">tracks</a><a href="#releases" style="color: var(--fg); text-decoration: none">releases</a><a href="#notes" style="color: var(--fg); text-decoration: none">notes</a><a href="#hello" style="color: var(--fg); text-decoration: none">hello</a></nav>
+<div style="pointer-events: auto; display: flex; gap: 8px">
+<div role="group" aria-label="Render mode" class="glass" style="display: flex"><sc-for list="{{modes}}" as="m" hint-placeholder-count="3"><button class="mb" onClick="{{m.pick}}" aria-pressed="{{m.on}}" style="background: {{m.bg}}; color: {{m.fg}}">{{m.label}}</button></sc-for></div>
+<button class="mb glass" onClick="{{toggleCv}}" aria-pressed="{{cvOn}}" style="background: {{cvBg}}; color: {{cvFg}}; border: 1px solid var(--line)">{{cvLabel}}</button>
+</div>
+</header>
+
+<sc-if value="{{cv}}" hint-placeholder-val="{{ false }}"><div style="margin-top: -72px; padding-top: 72px; background: #F7F6F2"><dc-import name="Resume" hint-size="100%,1500px"></dc-import></div></sc-if>
+
+<sc-if value="{{trip}}" hint-placeholder-val="{{ true }}">
+<section id="top" data-sec="0" style="position: relative; height: 920px; margin-top: -72px">
+<div style="position: absolute; inset: 0"><dc-import name="Flatline" mode="{{mode}}" word="krishanu" hint-size="100%,920px"></dc-import></div>
+<div style="position: absolute; left: 0; right: 0; top: 116px; text-align: center; pointer-events: none"><div class="mono" style="font-size: 15px; letter-spacing: .3em; color: var(--mut)">move<span class="cur" aria-hidden="true"></span> · then hold still</div></div>
+<div style="position: absolute; left: 32px; right: 32px; bottom: 44px; display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-end; justify-content: space-between; pointer-events: none">
+<div class="glass" style="padding: 24px 28px; max-width: 640px; pointer-events: auto">
+<h1 class="mono" style="margin: 0; font-size: 13px; letter-spacing: .16em; color: var(--ac)">KRISHANU DAS · APPLIED AI ENGINEER · BENGALURU</h1>
+<p style="margin: 12px 0 0; font-size: 22px; line-height: 1.45">I build agent systems on real data. Underneath every project are the same five rules. Below, you can solo each one and watch it light up across everything I’ve made.</p>
+</div>
+<ol class="mono glass" style="margin: 0; padding: 18px 22px 18px 40px; font-size: 13px; line-height: 1.9; pointer-events: auto">
+<li class="rule">measure before you trust</li><li class="rule">match complexity to the numbers</li><li class="rule">bound the blast radius</li><li class="rule">make every step visible</li><li class="rule">distrust the first idea</li>
+</ol>
+</div>
+</section>
+
+<div style="position: relative">
+<div style="position: sticky; top: 0; height: min(100vh, 1000px); z-index: 0"><dc-import name="Tunnel" mode="{{mode}}" pulse="{{pulse}}" hue="{{hue}}" hint-size="100%,100%"></dc-import></div>
+<div style="position: relative; z-index: 1; margin-top: calc(-1 * min(100vh, 1000px))">
+
+<section id="method" data-sec="1" style="max-width: 1300px; margin: 0 auto; padding: 140px 32px 0">
+<div class="glass" style="padding: 44px">
+<div class="lbl">01 · THE METHOD</div>
+<h2 class="h2">five rules. solo one.</h2>
+<p style="margin: 14px 0 28px; font-size: 18px; color: var(--mut); max-width: 780px">Each fader is a rule I keep coming back to. Solo it, and the evidence lights up across every build, write-up and note. The grid shows where each rule shows up.</p>
+<dc-import name="Desk" hint-size="100%,760px"></dc-import>
+</div>
+</section>
+
+<section id="tracks" data-sec="2" style="max-width: 1300px; margin: 0 auto; padding: 140px 32px 0">
+<div class="glass" style="padding: 44px">
+<div class="lbl">02 · DEEP TRACKS</div>
+<h2 class="h2">one build, seven beats.</h2>
+<p style="margin: 14px 0 28px; font-size: 18px; color: var(--mut); max-width: 780px">Problem, numbers, options, decision, evidence, what broke, what next. The same seven beats for a production platform and a system-design exercise, so you can compare how I think at both sizes.</p>
+<dc-import name="Track" hint-size="100%,620px"></dc-import>
+<div style="margin-top: 56px; padding-top: 32px; border-top: 1px solid var(--line)">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px"><div class="mono" style="font-size: 12px; color: var(--mut)">PLAY THE SHORTENER · SOLO A PATH LIKE A STEM</div><a class="mono" href="https://dev.to/krishanu_das/designing-a-url-shortener-from-first-principles-and-the-hashing-trap-i-fell-into-2g6h" style="font-size: 13px">full write-up ↗</a></div>
+<div style="margin-top: 20px"><dc-import name="Stems" hint-size="100%,640px"></dc-import></div>
+</div>
+</div>
+</section>
+
+<section id="releases" data-sec="3" style="max-width: 1300px; margin: 0 auto; padding: 140px 32px 0">
+<div class="glass" style="padding: 44px">
+<div class="lbl">03 · RELEASES · KD001 – KD008</div>
+<h2 class="h2">everything else, playable.</h2>
+<p style="margin: 14px 0 0; font-size: 18px; color: var(--mut); max-width: 780px">Eight builds, one pad each. Every pad plays its own chord, recolours the tunnel and opens the release notes. Sound on.</p>
+<dc-import name="Pads" on-hit="{{onHit}}" hint-size="100%,620px"></dc-import>
+</div>
+</section>
+
+<section id="notes" data-sec="4" style="max-width: 1300px; margin: 0 auto; padding: 140px 32px 0">
+<div class="glass" style="padding: 44px">
+<div class="lbl">04 · NOTES</div>
+<h2 class="h2">written, and explained.</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 32px; margin-top: 28px">
+<div style="flex: 1 1 520px; min-width: 0; font-size: 18px">
+<a href="https://dev.to/krishanu_das/designing-a-url-shortener-from-first-principles-and-the-hashing-trap-i-fell-into-2g6h" style="display: flex; gap: 18px; padding: 16px 0; border-bottom: 1px solid var(--line); color: var(--fg); text-decoration: none"><span class="mono" style="width: 70px; flex: none; font-size: 13px; color: var(--ac)">SEP 26</span><span>Designing a URL shortener from first principles (and the hashing trap I fell into)</span></a>
+<a href="https://dev.to/krishanu_das" style="display: flex; gap: 18px; padding: 16px 0; border-bottom: 1px solid var(--line); color: var(--fg); text-decoration: none"><span class="mono" style="width: 70px; flex: none; font-size: 13px; color: var(--ac)">OCT 26</span><span>Designing a rate limiter for an SMS API: the mistakes I made along the way</span></a>
+<a href="https://dev.to/krishanu_das/before-trusting-a-weight-edit-i-measured-the-bug-it-fixes-401f" style="display: flex; gap: 18px; padding: 16px 0; border-bottom: 1px solid var(--line); color: var(--fg); text-decoration: none"><span class="mono" style="width: 70px; flex: none; font-size: 13px; color: var(--ac)">NOV 26</span><span>Before trusting a weight edit, I measured the bug it fixes</span></a>
+<a href="AgentLoop.dc.html" style="display: flex; gap: 18px; padding: 16px 0; color: var(--fg); text-decoration: none"><span class="mono" style="width: 70px; flex: none; font-size: 13px; color: var(--ac)">LIVE</span><span>The agent loop, step by step: an interactive explainer →</span></a>
+</div>
+<div style="flex: 1 1 360px; min-width: 0; font-size: 15.5px; line-height: 1.6">
+<div class="mono" style="font-size: 12px; color: var(--mut)">WORKED THROUGH</div>
+<p style="margin: 10px 0 0"><b>System design:</b> <span style="color: var(--mut)">API design for a multi-tenant RAG chatbot · load balancers · reverse proxies · database design · caching · consistency trade-offs</span></p>
+<p style="margin: 10px 0 0"><b>Backend:</b> <span style="color: var(--mut)">async Python internals · Django · FastAPI</span></p>
+<p style="margin: 10px 0 0"><b>Agents:</b> <span style="color: var(--mut)">effective agents · the Codex loop · agent memory · a survey of 11 coding harnesses</span></p>
+<p style="margin: 10px 0 0"><b>LLD:</b> <span style="color: var(--mut)">CodeAtlas, a call-graph service built as a five-level ladder</span></p>
+</div>
+</div>
+<div style="margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--line)">
+<div class="mono" style="font-size: 12px; color: var(--mut)">FROM MY ASYNC NOTES · THE BLOCKING CALL</div>
+<div style="margin-top: 20px"><dc-import name="EventLoop" hint-size="100%,520px"></dc-import></div>
+</div>
+</div>
+</section>
+
+<section id="hello" data-sec="5" style="padding: 200px 32px 170px; text-align: center">
+<div class="mono" style="font-size: 13px; color: #FFFFFF; mix-blend-mode: difference">VIT Vellore 2020–24 · IIT Roorkee research intern · Mercedes-Benz R&amp;D India 2024 → now</div>
+<div aria-hidden="true" style="margin-top: 30px; height: 1.05em; overflow: hidden; font-family: 'Doto', monospace; font-weight: 900; font-size: clamp(56px, 11vw, 168px); line-height: 1.05; color: var(--ac); text-shadow: 0 0 30px var(--ac)"><div style="animation: cyc 9s steps(6) infinite"><div>measure</div><div>right-size</div><div>contain</div><div>replay</div><div>doubt</div><div>say hi</div></div></div>
+<a href="mailto:krishanu05.das@gmail.com" style="display: inline-block; margin-top: 40px; font-size: clamp(28px, 4vw, 56px); font-weight: 900; letter-spacing: -.03em; color: #FFFFFF; mix-blend-mode: difference">krishanu05.das@gmail.com</a>
+<p class="mono" style="margin: 22px 0 0; font-size: 14px"><a href="https://github.com/Krishanu-das-05" style="color: #FFFFFF; mix-blend-mode: difference">github</a> <span style="color: #FFFFFF; mix-blend-mode: difference">·</span> <a href="https://dev.to/krishanu_das" style="color: #FFFFFF; mix-blend-mode: difference">dev.to</a></p>
+</section>
+
+<div style="position: sticky; bottom: 0; z-index: 3">
+<div class="glass" style="max-width: 1300px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; padding: 12px 24px; border-bottom: 0">
+<span class="mono" style="font-size: 12px; color: var(--mut)">NOW PLAYING</span><span style="flex: 1 1 260px; font-weight: 800">{{now}}</span>
+<div aria-hidden="true" style="flex: 1 1 300px; height: 4px; background: var(--line)"><div style="height: 100%; width: var(--prog); background: var(--ac)"></div></div>
+</div>
+</div>
+</div>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"mode":{"editor":"enum","options":["led","acid","ink"],"default":"acid"},"$preview":{"width":1440,"height":6600}}'>
+class Component extends DCLogic {
+  componentDidMount() {
+    this._sc = () => {
+      const r = this.root; if (!r || this._raf2) return;
+      this._raf2 = requestAnimationFrame(() => {
+        this._raf2 = 0; const b = r.getBoundingClientRect(), vh = window.innerHeight;
+        r.style.setProperty('--prog', (Math.min(1, Math.max(0, -b.top / Math.max(1, b.height - vh))) * 100).toFixed(1) + '%');
+        let sec = 0; r.querySelectorAll('[data-sec]').forEach((el) => { if (el.getBoundingClientRect().top < vh * .5) sec = +el.getAttribute('data-sec'); });
+        if (sec !== ((this.state && this.state.sec) || 0)) this.setState({ sec });
+      });
+    };
+    document.addEventListener('scroll', this._sc, true);
+  }
+  componentWillUnmount() { document.removeEventListener('scroll', this._sc, true); }
+  renderVals() {
+    const st = this.state || {}, mode = st.mode ?? (this.props.mode ?? 'acid'), cv = !!st.cv;
+    if (!this._ref) {
+      this._ref = (el) => { this.root = el; };
+      this._hit = (hue) => this.setState((s) => ({ pulse: ((s && s.pulse) || 0) + 1, hue: hue == null ? ((s && s.hue) ?? .62) : hue }));
+    }
+    const modes = [['led', 'LED'], ['acid', 'ACID'], ['ink', 'INK']].map(([id, label]) => ({ label, on: id === mode ? 'true' : 'false', bg: id === mode ? 'var(--fg)' : 'transparent', fg: id === mode ? 'var(--bg)' : 'var(--fg)', pick: () => this.setState({ mode: id }) }));
+    const NOW = ['krishanu (real data)', 'the method (five rules)', 'deep tracks (seven beats)', 'releases (play the work)', 'notes (written, and explained)', 'hello (say hi)'];
+    return {
+      mode, modes, cv, trip: !cv, cvOn: cv ? 'true' : 'false', cvLabel: cv ? '← BACK TO THE TRIP' : 'RÉSUMÉ', cvBg: cv ? 'var(--fg)' : 'var(--pan)', cvFg: cv ? 'var(--bg)' : 'var(--fg)',
+      toggleCv: () => this.setState({ cv: !cv }), pulse: st.pulse || 0, hue: st.hue ?? .62, now: NOW[st.sec || 0], rootRef: this._ref, onHit: this._hit
+    };
+  }
+}
+</script>
+</body>
+</html>

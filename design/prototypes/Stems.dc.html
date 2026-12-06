@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Stems — URL shortener, layer by layer</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;800&amp;family=JetBrains+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.nd{transition:border-color .3s,box-shadow .3s,opacity .3s,transform .3s}
+.sb{min-height:44px;padding:0 14px;border:1px solid var(--line,#333);font:700 12px 'JetBrains Mono',monospace;letter-spacing:.06em;cursor:pointer}
+@keyframes flow{from{background-position:0 0}to{background-position:24px 0}}
+.wire{height:2px;flex:1;min-width:24px;background:repeating-linear-gradient(90deg,var(--ac,#C6FF3D) 0 8px,transparent 8px 16px);animation:flow .6s linear infinite}
+</style>
+</helmet>
+<div style="color: var(--fg, #F5F1E6); font-family: 'Inter Tight', sans-serif">
+<div role="group" aria-label="Scenario" style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{tabs}}" as="s" hint-placeholder-count="5"><button class="sb" onClick="{{s.pick}}" aria-pressed="{{s.on}}" style="background: {{s.bg}}; color: {{s.fg}}">{{s.label}}</button></sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0; margin-top: 32px; perspective: 1000px">
+<sc-for list="{{nodes}}" as="n" hint-placeholder-count="5">
+<div style="display: flex; align-items: center; flex: {{n.grow}}">
+<div class="nd" style="padding: 16px 18px; min-width: 120px; border: 2px solid {{n.edge}}; background: var(--pan, rgba(0,0,0,.6)); opacity: {{n.op}}; box-shadow: 0 0 30px {{n.glow}}; transform: {{n.tf}}">
+<div style="font: 700 11px 'JetBrains Mono', monospace; color: var(--mut, #B0AA9C)">{{n.kind}}</div>
+<div style="margin-top: 4px; font-size: 18px; font-weight: 800">{{n.name}}</div>
+<div style="margin-top: 4px; font: 400 12px 'JetBrains Mono', monospace; color: var(--mut, #B0AA9C)">{{n.sub}}</div>
+</div>
+<sc-if value="{{n.wire}}" hint-placeholder-val="{{ true }}"><div class="wire" aria-hidden="true" style="opacity: {{n.wop}}"></div></sc-if>
+</div>
+</sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 32px; margin-top: 36px">
+<div style="flex: 1 1 480px; min-width: 0">
+<div style="font: 700 12px 'JetBrains Mono', monospace; letter-spacing: .14em; color: var(--ac, #C6FF3D)">{{cur.tag}}</div>
+<h4 style="margin: 10px 0 0; font-size: 32px; line-height: 1.05; font-weight: 800">{{cur.title}}</h4>
+<ol style="margin: 18px 0 0; padding-left: 22px; font-size: 17px; line-height: 1.6">
+<sc-for list="{{cur.steps}}" as="x" hint-placeholder-count="4"><li style="padding: 4px 0">{{x}}</li></sc-for>
+</ol>
+</div>
+<div style="flex: 1 1 320px; min-width: 0; padding: 22px; border: 1px solid var(--line, #333)">
+<div style="font: 700 12px 'JetBrains Mono', monospace; letter-spacing: .14em; color: var(--mut, #B0AA9C)">THE NUMBERS</div>
+<sc-for list="{{nums}}" as="u" hint-placeholder-count="5"><div style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px dashed var(--line, #333); font: 400 14px 'JetBrains Mono', monospace"><span style="color: var(--mut, #B0AA9C)">{{u.k}}</span><span style="color: var(--ac, #C6FF3D); text-align: right">{{u.v}}</span></div></sc-for>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1180,"height":640}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const N = [['CLIENT', 'browser', 'GET / POST'], ['EDGE', 'load balancer', 'spreads load'], ['COMPUTE', 'app servers', 'stateless'], ['CACHE', 'Redis', 'shortCode → longUrl'], ['STORE', 'Postgres', 'urls · url_seq']];
+    const S = {
+      read: { label: 'READ PATH', tag: 'GET /{shortCode} · ~2,900 RPS', title: 'A click, from browser to redirect.', on: [0, 1, 2, 3, 4], hot: [3],
+        steps: ['The browser asks for the short code.', 'The load balancer hands it to any app server; none of them hold state.', 'Hot codes are answered straight from Redis.', 'Anything else is one primary-key lookup in Postgres.', 'The answer is a 302, so the next click comes back too.'] },
+      write: { label: 'WRITE PATH', tag: 'POST /urls · ~290 RPS', title: 'Making a short link.', on: [0, 1, 2, 4], hot: [4],
+        steps: ['The request carries a longUrl and an optional expiresAt.', 'Postgres hands out the next number from one sequence, url_seq.', 'The number is encoded in Base62: 7 characters give 62⁷ ≈ 3.5 trillion codes.', 'At ~290 creates a second, one sequence is enough. Handing out ID ranges would add complexity the numbers don’t need.', 'The response is a 201 with the short URL.'] },
+      trap: { label: 'THE HASHING TRAP', tag: 'the mistake', title: 'Hashing looked clean. It was wrong.', on: [2, 4], hot: [2],
+        steps: ['Hash the long URL and the same URL always gives the same code.', 'User A shortens a link in January for a 30-day campaign.', 'User B shortens the same link in July with a different expiry. They now share one record.', 'Whose expiry wins? Whose clicks are whose?', 'Fix: every request gets its own record, so the code must not depend on the URL. Determinism isn’t always a feature.'] },
+      redirect: { label: '301 vs 302', tag: 'a one-digit decision', title: 'Why the redirect is a 302.', on: [0, 2], hot: [0],
+        steps: ['A 301 is permanent, so browsers cache it.', 'Cached clicks never reach the server, so analytics undercount.', 'A 302 keeps every click visible, at the cost of a little more traffic.'] },
+      scale: { label: 'DO I SHARD?', tag: 'back of the envelope', title: 'The numbers said no.', on: [4], hot: [4],
+        steps: ['100M users, 50M daily, ~5 clicks each: 250M clicks a day.', '~150 bytes a record, 25M new links a day: ~1.37 TB a year.', 'That fits on one well-provisioned database, so no sharding yet.', 'The first write estimate came out higher than the read estimate in a read-heavy system. That was the clue it was wrong.'] }
+    };
+    const keys = Object.keys(S), st = this.state || {}, k = st.k || 'read', c = S[k];
+    const tabs = keys.map((id) => ({ label: S[id].label, on: id === k ? 'true' : 'false', bg: id === k ? 'var(--fg, #F5F1E6)' : 'transparent', fg: id === k ? 'var(--bg, #050505)' : 'var(--fg, #F5F1E6)', pick: () => this.setState({ k: id }) }));
+    const nodes = N.map(([kind, name, sub], i) => {
+      const on = c.on.includes(i), hot = c.hot.includes(i);
+      return { kind, name, sub, grow: i < N.length - 1 ? '1 1 auto' : '0 0 auto', wire: i < N.length - 1, wop: on && c.on.includes(i + 1) ? 1 : .15,
+        edge: hot ? (k === 'trap' ? 'var(--ac2, #FF3DF2)' : 'var(--ac, #C6FF3D)') : on ? 'var(--fg, #F5F1E6)' : 'var(--line, #333)', op: on ? 1 : .35,
+        glow: hot ? 'var(--ac, #C6FF3D)' : 'transparent', tf: hot ? 'translateZ(40px) rotateY(-6deg)' : 'none' };
+    });
+    const nums = [{ k: 'reads', v: '250M/day ≈ 2,900 RPS' }, { k: 'writes', v: '25M/day ≈ 290 RPS' }, { k: 'storage', v: '≈ 1.37 TB / year' }, { k: 'code space', v: '62⁷ ≈ 3.5T · 380+ yrs' }, { k: 'redirect target', v: '100–200 ms' }];
+    return { tabs, nodes, cur: c, nums };
+  }
+}
+</script>
+</body>
+</html>

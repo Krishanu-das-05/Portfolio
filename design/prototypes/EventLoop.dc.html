@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Event loop — the blocking call that freezes everyone</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;800&amp;family=JetBrains+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}.sb{min-height:44px;padding:0 14px;border:1px solid var(--line,#333);font:700 12px 'JetBrains Mono',monospace;cursor:pointer}.bar{transition:left .6s cubic-bezier(.2,.9,.2,1),width .6s cubic-bezier(.2,.9,.2,1)}</style>
+</helmet>
+<div style="color: var(--fg, #F5F1E6); font-family: 'Inter Tight', sans-serif">
+<div role="group" aria-label="Endpoint version" style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{tabs}}" as="s" hint-placeholder-count="3"><button class="sb" onClick="{{s.pick}}" aria-pressed="{{s.on}}" style="background: {{s.bg}}; color: {{s.fg}}">{{s.label}}</button></sc-for>
+</div>
+<pre style="margin: 22px 0 0; padding: 18px; border: 1px solid var(--line, #333); font: 400 14px/1.6 'JetBrains Mono', monospace; overflow-x: auto"><span style="color: var(--mut, #B0AA9C)">@app.get("/answer")</span>
+async def answer(q: str):
+    reply = <span style="color: {{codeCol}}">{{code}}</span>
+    return reply</pre>
+<div style="margin-top: 26px; font: 700 12px 'JetBrains Mono', monospace; letter-spacing: .14em; color: var(--mut, #B0AA9C)">4 REQUESTS ARRIVE TOGETHER · ONE EVENT LOOP · 0 → 900 MS</div>
+<div style="position: relative; margin-top: 12px; border-left: 1px solid var(--line, #333)">
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="4">
+<div style="position: relative; height: 40px; border-bottom: 1px dashed var(--line, #333)">
+<span style="position: absolute; left: 8px; top: 12px; font: 400 12px 'JetBrains Mono', monospace; color: var(--mut, #B0AA9C)">req {{r.n}}</span>
+<div class="bar" style="position: absolute; top: 10px; height: 20px; left: {{r.wl}}; width: {{r.ww}}; background: var(--line, #333)"></div>
+<div class="bar" style="position: absolute; top: 10px; height: 20px; left: {{r.bl}}; width: {{r.bw}}; background: {{r.col}}"></div>
+<span class="bar" style="position: absolute; top: 12px; left: {{r.end}}; padding-left: 8px; font: 700 12px 'JetBrains Mono', monospace; color: {{r.col}}">{{r.ms}}</span>
+</div>
+</sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; margin-top: 10px; font: 400 12px 'JetBrains Mono', monospace; color: var(--mut, #B0AA9C)"><span><span style="color: var(--line, #555)">■</span> waiting for the loop</span><span><span style="color: var(--ac, #C6FF3D)">■</span> request in flight</span></div>
+<p style="margin: 22px 0 0; font-size: 18px; line-height: 1.6; max-width: 820px">{{note}}</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1000,"height":520}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const V = {
+      block: { label: 'BLOCKING SDK CALL', code: 'sdk.complete(q)  # sync call', col: 'var(--ac2, #FF3DF2)', note: 'A synchronous call inside async def never yields. The event loop is a single thread, so while one request waits ~200 ms on the network, the other three cannot even start. Latency stacks up: the last user waits four times as long, and the server looks idle while it does.' },
+      wait: { label: 'AWAIT AN ASYNC CLIENT', code: 'await client.complete(q)', col: 'var(--ac, #C6FF3D)', note: 'await hands control back to the loop while the network is busy. All four requests wait on I/O at the same time and finish together, in about the time of one.' },
+      thread: { label: 'OFFLOAD TO A THREAD', code: 'await asyncio.to_thread(sdk.complete, q)', col: 'var(--ac, #C6FF3D)', note: 'When the SDK has no async version, asyncio.to_thread moves the blocking call onto a worker thread, and the loop stays free. Same timeline as await, without rewriting the SDK.' }
+    };
+    const st = this.state || {}, k = st.k || 'block', c = V[k], span = 900;
+    const tabs = Object.keys(V).map((id) => ({ label: V[id].label, on: id === k ? 'true' : 'false', bg: id === k ? 'var(--fg, #F5F1E6)' : 'transparent', fg: id === k ? 'var(--bg, #050505)' : 'var(--fg, #F5F1E6)', pick: () => this.setState({ k: id }) }));
+    const pct = (ms) => (ms / span * 100).toFixed(2) + '%';
+    const rows = [0, 1, 2, 3].map((i) => {
+      const start = k === 'block' ? i * 210 : i * 2, end = start + 210;
+      return { n: i + 1, wl: pct(0), ww: pct(start), bl: pct(start), bw: pct(210), end: pct(end), ms: end + ' ms', col: c.col };
+    });
+    return { tabs, code: c.code, codeCol: c.col, rows, note: c.note };
+  }
+}
+</script>
+</body>
+</html>

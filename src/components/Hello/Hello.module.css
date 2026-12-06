@@ -1,33 +1,28 @@
+.hello {
+  padding-top: 20vh;
+  padding-bottom: calc(var(--np-h) + 14vh);
+  text-align: center;
+}
+
 .path {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 0;
-  width: fit-content;
   margin: 28px 0 0;
-  padding: 12px 18px;
-  list-style: none;
-  border-radius: 999px;
-}
-
-.path li + li::before {
-  content: '→';
-  margin: 0 12px;
-  color: var(--ac);
-}
-
-.when {
-  color: var(--mut);
+  font-size: 13px;
 }
 
 .wall {
-  margin: 8vh 0 4vh;
-  text-align: center;
+  height: 1.05em;
+  margin: 30px 0 0;
+  overflow: hidden;
   font-family: var(--f-led);
   font-weight: 900;
-  font-size: clamp(56px, 12vw, 200px);
-  line-height: 1;
-  color: var(--wall);
-  text-shadow: var(--wall-glow);
+  font-size: clamp(56px, 11vw, 168px);
+  line-height: 1.05;
+  color: var(--ac);
+  text-shadow: 0 0 30px var(--ac);
+}
+
+:global(html.ink) .wall {
+  text-shadow: none;
 }
 
 .word {
@@ -44,42 +39,16 @@
   }
 }
 
-.end {
-  max-width: 960px;
-  margin: 0 auto;
-  padding: 28px 24px;
-  border-radius: var(--radius);
-  text-align: center;
-}
-
 .email {
-  font-size: clamp(22px, 3.8vw, 56px);
+  display: inline-block;
+  margin-top: 40px;
+  font-size: clamp(28px, 4vw, 56px);
   font-weight: 900;
   letter-spacing: -0.03em;
-  text-decoration: none;
   overflow-wrap: anywhere;
 }
 
-.email:hover {
-  text-decoration: underline;
-  text-decoration-color: var(--ac);
-}
-
 .links {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px 28px;
-  margin: 16px 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.links a {
-  color: var(--mut);
-  text-decoration: none;
-}
-
-.links a:hover {
-  color: var(--fg);
+  margin: 22px 0 0;
+  font-size: 14px;
 }

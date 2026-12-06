@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Explainer — the agent loop</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Monoton&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#FFC53D}a:hover{color:#FF2E88}
+.mono{font-family:'JetBrains Mono',monospace}
+.lbl{font:700 12px 'JetBrains Mono',monospace;letter-spacing:.14em;color:#A29D92}
+.b{min-height:44px;padding:0 18px;border:1px solid #3A3731;background:#101010;color:#F2EFE6;font:700 13px 'JetBrains Mono',monospace;cursor:pointer}
+.b:hover{border-color:#FFC53D}
+.node{transition:border-color .3s,box-shadow .3s,color .3s}
+</style>
+</helmet>
+<div style="background: #050505; color: #F2EFE6; font-family: 'IBM Plex Sans', sans-serif">
+<header style="border-bottom: 1px solid #262420"><div style="max-width: 1240px; margin: 0 auto; padding: 0 32px; min-height: 64px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
+<a href="Home.dc.html" class="mono" style="color: #F2EFE6; text-decoration: none; font-weight: 700">← krishanu.das</a>
+<span class="mono" style="font-size: 13px; color: #A29D92">04 · explainers · 01</span></div></header>
+
+<main style="max-width: 1240px; margin: 0 auto; padding: 56px 32px 80px">
+<div class="lbl">EXPLAINER · ILLUSTRATIVE TRACE · TOKEN COUNTS APPROXIMATE</div>
+<h1 style="margin: 14px 0 0; font-family: 'Monoton', cursive; font-weight: 400; font-size: clamp(40px, 6vw, 84px); line-height: 1; color: #FFC53D">THE AGENT LOOP</h1>
+<p style="margin: 20px 0 0; max-width: 720px; font-size: 20px; line-height: 1.55">A coding agent is a while-loop: the model asks for a tool, the harness runs it, the result goes back into context. Step through one and watch the window fill.</p>
+
+<div style="display: flex; flex-wrap: wrap; gap: 32px; margin-top: 48px">
+<div style="flex: 1 1 520px; min-width: 0">
+<div style="display: flex; align-items: center; gap: 0; flex-wrap: wrap">
+<div class="node mono" style="padding: 22px 26px; border: 2px solid {{mB}}; box-shadow: 0 0 30px {{mG}}; font-size: 15px">MODEL</div>
+<div class="mono" style="flex: 1 1 60px; text-align: center; font-size: 13px; color: #A29D92">── call ─▶<br>◀─ observe ──</div>
+<div class="node mono" style="padding: 22px 26px; border: 2px solid {{hB}}; box-shadow: 0 0 30px {{hG}}; font-size: 15px">HARNESS</div>
+<div class="mono" style="flex: 1 1 60px; text-align: center; font-size: 13px; color: #A29D92">── exec ─▶</div>
+<div class="node mono" style="padding: 22px 26px; border: 2px solid {{tB}}; box-shadow: 0 0 30px {{tG}}; font-size: 15px">TOOLS</div>
+</div>
+<div style="margin-top: 28px; padding: 24px; border: 1px solid #262420; background: #101010; min-height: 120px">
+<div class="lbl">STEP {{stepLabel}} · {{cur.who}}</div>
+<div class="mono" style="margin-top: 12px; font-size: 16px; color: #FFC53D; white-space: pre-wrap">{{cur.text}}</div>
+<p style="margin: 14px 0 0; font-size: 16px; line-height: 1.55; color: #CFCAC0">{{cur.note}}</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px">
+<button class="b" onClick="{{back}}" aria-label="Previous step">◀ BACK</button>
+<button class="b" onClick="{{step}}" aria-label="Next step" style="background: #FFC53D; color: #050505; border-color: #FFC53D">STEP ▶</button>
+<button class="b" onClick="{{auto}}" aria-pressed="{{autoOn}}">{{autoText}}</button>
+<button class="b" onClick="{{reset}}">RESET</button>
+</div>
+</div>
+
+<div style="flex: 1 1 440px; min-width: 0">
+<div class="lbl">CONTEXT WINDOW · {{used}} / 8,000 TOKENS</div>
+<div style="display: flex; height: 28px; margin-top: 12px; border: 1px solid #3A3731; background: #101010">
+<sc-for list="{{segs}}" as="g" hint-placeholder-count="4"><div title="{{g.t}}" style="width: {{g.w}}; background: {{g.c}}; border-right: 1px solid #050505; transition: width .4s"></div></sc-for>
+</div>
+<div class="mono" style="display: flex; flex-wrap: wrap; gap: 16px; margin-top: 10px; font-size: 12px; color: #A29D92"><span><span style="color: #8C8678">■</span> system + tools</span><span><span style="color: #F2EFE6">■</span> user</span><span><span style="color: #FFC53D">■</span> model</span><span><span style="color: #FF2E88">■</span> tool results</span></div>
+<div style="margin-top: 24px; max-height: 420px; overflow-y: auto; border-top: 1px solid #262420">
+<sc-for list="{{log}}" as="l" hint-placeholder-count="4">
+<div class="mono" style="display: flex; gap: 14px; padding: 10px 0; border-bottom: 1px dashed #262420; font-size: 13px; opacity: {{l.op}}"><span style="width: 56px; flex: none; color: {{l.c}}">{{l.who}}</span><span style="flex: 1; min-width: 0; overflow-wrap: anywhere">{{l.text}}</span><span style="color: #A29D92">+{{l.tok}}</span></div>
+</sc-for>
+</div>
+<p style="margin: 18px 0 0; font-size: 15px; line-height: 1.5; color: #A29D92">Tool results take the most room: reading one file cost more than everything the model said combined. That is why harnesses truncate, summarise and evict.</p>
+</div>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1500}}'>
+class Component extends DCLogic {
+  componentWillUnmount() { clearInterval(this._t); }
+  renderVals() {
+    const T = [
+      { who: 'SYSTEM', k: 's', node: 'h', tok: 1200, text: 'system prompt + 4 tool schemas', note: 'Before anything happens, the harness spends tokens describing the tools. Every extra tool costs context on every turn.' },
+      { who: 'USER', k: 'u', node: 'm', tok: 40, text: 'Fix the failing test in utils/date.py', note: 'The task. Short, and vague in the way real tasks are.' },
+      { who: 'MODEL', k: 'm', node: 'm', tok: 120, text: 'call bash("pytest -x")', note: 'The model never runs anything. It emits a structured request and waits.' },
+      { who: 'TOOL', k: 't', node: 't', tok: 380, text: '1 failed: test_parse_iso: ValueError', note: 'The harness executes it in a sandbox and appends the output to context, verbatim.' },
+      { who: 'MODEL', k: 'm', node: 'm', tok: 60, text: 'call read_file("utils/date.py")', note: 'Reading is cheap to ask for and expensive to receive.' },
+      { who: 'TOOL', k: 't', node: 't', tok: 1900, text: '<142 lines of python>', note: 'The biggest jump so far. Nothing is forgotten unless the harness builds forgetting.' },
+      { who: 'MODEL', k: 'm', node: 'm', tok: 210, text: 'call edit_file(patch)', note: 'An edit is a diff, not a rewrite. Harness design choice: patch format vs. whole-file writes.' },
+      { who: 'TOOL', k: 't', node: 't', tok: 20, text: 'patched 1 hunk', note: 'Safety layer decides here: auto-approve edits inside the repo, ask for anything outside.' },
+      { who: 'MODEL', k: 'm', node: 'm', tok: 40, text: 'call bash("pytest -x")', note: 'Verify before declaring victory. The loop has no idea it is done until a check says so.' },
+      { who: 'TOOL', k: 't', node: 't', tok: 90, text: '12 passed', note: 'Ground truth from the environment, not from the model.' },
+      { who: 'MODEL', k: 'm', node: 'h', tok: 80, text: 'done: parse_iso now accepts a trailing Z', note: 'No tool call in the reply, so the loop exits. That is the whole stopping rule.' }
+    ];
+    const st = this.state || {}, i = st.i ?? 0, cur = T[i];
+    const go = (n) => this.setState({ i: Math.max(0, Math.min(T.length - 1, n)) });
+    const col = { s: '#8C8678', u: '#F2EFE6', m: '#FFC53D', t: '#FF2E88' };
+    const sums = { s: 0, u: 0, m: 0, t: 0 };
+    T.slice(0, i + 1).forEach((x) => { sums[x.k] += x.tok; });
+    const used = Object.values(sums).reduce((a, b) => a + b, 0);
+    const segs = ['s', 'u', 'm', 't'].map((k) => ({ w: (sums[k] / 80) + '%', c: col[k], t: k }));
+    const log = T.slice(0, i + 1).map((x, j) => ({ who: x.who.slice(0, 5), text: x.text, tok: x.tok, c: col[x.k], op: j === i ? 1 : .6 })).reverse();
+    const lit = (n) => cur.node === n;
+    const auto = () => {
+      if (this._t) { clearInterval(this._t); this._t = null; this.forceUpdate(); return; }
+      this._t = setInterval(() => { const k = (this.state && this.state.i) ?? 0; if (k >= T.length - 1) { clearInterval(this._t); this._t = null; this.forceUpdate(); } else go(k + 1); }, 1400);
+      this.forceUpdate();
+    };
+    return {
+      cur, stepLabel: (i + 1) + '/' + T.length, used: used.toLocaleString('en'), segs, log,
+      mB: lit('m') ? '#FFC53D' : '#3A3731', mG: lit('m') ? 'rgba(255,197,61,.35)' : 'transparent',
+      hB: lit('h') ? '#FFC53D' : '#3A3731', hG: lit('h') ? 'rgba(255,197,61,.35)' : 'transparent',
+      tB: lit('t') ? '#FF2E88' : '#3A3731', tG: lit('t') ? 'rgba(255,46,136,.35)' : 'transparent',
+      step: () => go(i + 1), back: () => go(i - 1), reset: () => { clearInterval(this._t); this._t = null; go(0); },
+      auto, autoOn: this._t ? 'true' : 'false', autoText: this._t ? 'PAUSE' : 'AUTO ▶▶'
+    };
+  }
+}
+</script>
+</body>
+</html>

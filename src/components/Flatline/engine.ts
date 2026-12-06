@@ -1,20 +1,23 @@
-import { clamp, smoothstep } from '@/lib/motion';
+import { clamp } from '@/lib/motion';
 
-/** Ported from krishanu-concept-reel.html (drawFlat): 170 x 70 dots, drawn back to front. */
+/**
+ * Drawing ported from krishanu-concept-reel.html (drawFlat); input model from
+ * design/reference-source/site.src.html; per-mode palette from design/prototypes/Flatline.dc.html.
+ */
 const FC = 170;
 const FR = 70;
-/** Frames of stillness before the name starts to form (~1.3 s at 60 fps after the energy decays). */
-const STILL_FRAMES = 40;
 const MAX_DPR = 1.5;
-/** Without a pointer or tilt, phones follow the reel's scripted cursor on a loop. */
-const IDLE_PERIOD = 8;
-const IDLE_AFTER_S = 2;
+/** The history advances one row every 33 ms. */
+const ROW_MS = 33;
+/** Pointer still for this long forms the word. */
+const STILL_MS = 1100;
+/** Scripted cursor at load, so the landscape moves before anyone touches it. */
+const AUTO_S = 2.6;
+/** Touch devices without tilt replay the scripted cursor on this period. */
+const IDLE_PERIOD_S = 8;
 
-const BG: Record<string, string> = { led: '#050505', acid: '#0A0210', ink: '#F2F1ED' };
-
-const curX = (u: number) => 0.5 + 0.3 * Math.sin(u * 1.6) + 0.12 * Math.sin(u * 4.3);
-const curE = (u: number) =>
-  u < 0 ? 0 : u < 3.3 ? Math.min(1, 0.45 + 0.45 * Math.abs(Math.sin(u * 2.8))) : Math.max(0, 0.9 - (u - 3.3) * 1.4);
+const BG: Record<Mode, string> = { led: '#050505', acid: '#0A0210', ink: '#F2F1ED' };
+type Mode = 'led' | 'acid' | 'ink';
 
 export type FlatlineCtl = {
   setDive(v: number): void;
@@ -22,34 +25,27 @@ export type FlatlineCtl = {
   destroy(): void;
 };
 
-type Opts = { reduced: boolean; family: string; word: string };
+type Opts = { reduced: boolean; family: string; word: string; onForm?: (formed: boolean) => void };
 
-export function startFlatline(cv: HTMLCanvasElement, { reduced, family, word }: Opts): FlatlineCtl {
+export function startFlatline(cv: HTMLCanvasElement, { reduced, family, word, onForm }: Opts): FlatlineCtl {
   const g = cv.getContext('2d', { alpha: false });
   if (!g) return { setDive() {}, setActive() {}, destroy() {} };
 
   const html = document.documentElement;
   const coarse = window.matchMedia('(pointer: coarse)').matches;
   const mask = new Float32Array(FC * FR);
-  const hx = new Float32Array(FR).fill(0.5);
-  const he = new Float32Array(FR);
-  const styles = new Map<number, string>();
+  const hist = Array.from({ length: FR }, () => ({ x: 0.5, e: 0 }));
+  const styles = new Map<string, string>();
+  const t0 = performance.now();
+  const fs = { px: 0.5, lx: 0.5, e: 0, form: reduced ? 1 : 0, lastMove: t0, auto: true, acc: 0, tilt: false };
 
   let W = 0;
   let H = 0;
   let dive = 0;
   let active = true;
   let raf = 0;
-  let last = 0;
-  let t0 = performance.now();
-  let px = 0.5;
-  let lastPx = 0.5;
-  let curHx = 0.5;
-  let energy = 0;
-  let still = STILL_FRAMES + 1;
-  let formRaw = reduced ? 1 : 0;
-  let lastInput = -1e9;
-  let tilt = false;
+  let last = t0;
+  let formed = false;
 
   const buildMask = () => {
     const o = document.createElement('canvas');
@@ -77,33 +73,42 @@ export function startFlatline(cv: HTMLCanvasElement, { reduced, family, word }: 
     g.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
 
-  const style = (hue: number, light: number, alpha: number) => {
-    const hq = Math.round((((hue % 360) + 360) % 360) / 2);
-    const l = Math.round(clamp(light, 0, 100));
-    const aq = Math.round(clamp(alpha) * 50);
-    const key = (hq * 101 + l) * 51 + aq;
-    let s = styles.get(key);
-    if (!s) {
-      s = `hsla(${hq * 2},100%,${l}%,${aq / 50})`;
-      styles.set(key, s);
+  /** Cached fill styles, quantised so ~12k dots a frame don't allocate ~12k strings. */
+  const style = (mode: Mode, x: number, h: number, lit: number, lt: number, fade: number) => {
+    const a = Math.round(clamp(fade) * 40);
+    let key: string;
+    let make: () => string;
+    if (mode === 'acid') {
+      const hue = Math.round((((x * 220 + h * 160 + lt * 30) % 360) + 360) % 360 / 3) * 3;
+      const l = Math.round(50 + h * 22 + lit * 30);
+      key = `a${hue}|${l}|${a}`;
+      make = () => `hsla(${hue},100%,${l}%,${a / 40})`;
+    } else if (mode === 'led') {
+      const q = Math.round(clamp(h) * 20) / 20;
+      const w = Math.round(lit * 10) / 10;
+      key = `l${q}|${w}|${a}`;
+      make = () => `rgba(255,${Math.round(197 - q * 150 + w * 58)},${Math.round(61 + q * 75 + w * 150)},${a / 40})`;
+    } else {
+      key = `i${a}`;
+      make = () => `rgba(10,10,10,${a / 40})`;
     }
+    let s = styles.get(key);
+    if (!s) styles.set(key, (s = make()));
     return s;
   };
 
   const draw = (lt: number) => {
-    const ink = html.classList.contains('ink');
-    const mode = ink ? 'ink' : html.classList.contains('led') ? 'led' : 'acid';
-    g.fillStyle = BG[mode]!;
+    const mode: Mode = html.classList.contains('ink') ? 'ink' : html.classList.contains('led') ? 'led' : 'acid';
+    g.fillStyle = BG[mode];
     g.fillRect(0, 0, W, H);
-    const form = smoothstep(0, 1, formRaw);
+    const form = fs.form;
     const f = W * 2 * (1 + dive * 1.8);
     const horizon = H * (0.33 - form * 0.25 - dive * 0.1);
     const camY = 0.58 + form * 0.62;
     let prev = '';
     for (let r = FR - 1; r >= 0; r--) {
       const z = 1.2 + r * 0.065;
-      const rx = hx[r]!;
-      const re = he[r]!;
+      const { x: hx, e: he } = hist[r]!;
       const depth = 1 - r / FR;
       const sz = Math.max(0.8, 4.2 * (1.6 / (z + 0.4)));
       const k = (f / (z + 1.6)) * 0.5;
@@ -112,16 +117,14 @@ export function startFlatline(cv: HTMLCanvasElement, { reduced, family, word }: 
         const x = (c / (FC - 1) - 0.5) * 3.2;
         const sx = W / 2 + x * k;
         if (sx < -6 || sx > W + 6) continue;
-        const wave =
-          Math.sin(c * 0.17 + lt * 2.4 + r * 0.33) * 0.05 * (0.3 + re) + Math.exp(-Math.pow((c / FC - rx) * 9, 2)) * re * 0.55;
+        const wave = Math.sin(c * 0.17 + lt * 2.4 + r * 0.33) * 0.05 * (0.3 + he) + Math.exp(-Math.pow((c / FC - hx) * 9, 2)) * he * 0.55;
         const m = mask[row + c]!;
         const hgt = wave * (1 - form * 0.85) + m * 0.14 * form + Math.sin(lt * 3 + c * 0.3) * 0.01 * m * form;
         const sy = horizon + (camY - hgt) * k;
         if (sy > H + 6) continue;
         const hh = Math.min(1, hgt * 2.2);
         const lit = m * form;
-        const light = ink ? 42 - hh * 14 - lit * 38 : 50 + hh * 22 + lit * 30;
-        const s = style(c / FC * 220 + hh * 160 + lt * 30, light, (0.2 + 0.8 * depth) * (1 - form * 0.75 + lit * 0.75));
+        const s = style(mode, c / FC, hh, lit, lt, (0.2 + 0.8 * depth) * (1 - form * 0.75 + lit * 0.75));
         if (s !== prev) {
           g.fillStyle = s;
           prev = s;
@@ -131,61 +134,61 @@ export function startFlatline(cv: HTMLCanvasElement, { reduced, family, word }: 
     }
   };
 
-  const step = (dt: number, t: number) => {
-    const k = Math.min(3, dt * 60);
-    let x: number;
-    let e: number;
-    let moving: boolean;
-    if (coarse && !tilt && t - lastInput > IDLE_AFTER_S) {
-      const u = t % IDLE_PERIOD;
-      x = curX(u);
-      e = curE(u);
-      moving = u < 3.3;
-    } else {
-      const d = Math.abs(px - lastPx);
-      lastPx = px;
-      moving = d > (tilt ? 0.004 : 0.0008);
-      curHx += (px - curHx) * Math.min(1, 0.25 * k);
-      energy = moving ? energy + (clamp(0.45 + d * 30, 0.45, 0.9) - energy) * Math.min(1, 0.3 * k) : Math.max(0, energy - (1.4 / 60) * k);
-      x = curHx;
-      e = energy;
+  const step = (ms: number) => {
+    const u = (ms - t0) / 1000;
+    const scripted = fs.auto && (u < AUTO_S || (coarse && !fs.tilt && u % IDLE_PERIOD_S < AUTO_S));
+    if (scripted) {
+      const v = u % IDLE_PERIOD_S;
+      fs.px = 0.5 + 0.3 * Math.sin(v * 2.2) + 0.12 * Math.sin(v * 5.1);
+      fs.lastMove = ms;
     }
-    still = moving ? 0 : still + k;
-    formRaw = clamp(formRaw + (still > STILL_FRAMES ? 1 / 90 : -1 / 24) * k);
-    hx.copyWithin(1, 0);
-    he.copyWithin(1, 0);
-    hx[0] = x;
-    he[0] = e;
+    const speed = Math.abs(fs.px - fs.lx) * 60;
+    fs.lx = fs.px;
+    fs.e += (clamp(speed * 3.2) - fs.e) * 0.2;
+    fs.acc += ms - last;
+    last = ms;
+    while (fs.acc > ROW_MS) {
+      hist.pop();
+      hist.unshift({ x: fs.px, e: fs.e });
+      fs.acc -= ROW_MS;
+    }
+    if (fs.acc > ROW_MS * 10) fs.acc = 0;
+    const still = ms - fs.lastMove > STILL_MS;
+    fs.form += ((still ? 1 : 0) - fs.form) * (still ? 0.035 : 0.2);
+    const nowFormed = fs.form > 0.5;
+    if (nowFormed !== formed) onForm?.((formed = nowFormed));
   };
 
   const frame = (ms: number) => {
     raf = 0;
     if (!active || document.hidden) return;
-    const dt = Math.min(0.1, (ms - last) / 1000);
-    last = ms;
-    const t = (ms - t0) / 1000;
-    step(dt, t);
-    draw(t);
+    step(ms);
+    draw((ms - t0) / 1000);
     raf = requestAnimationFrame(frame);
   };
 
   const wake = () => {
-    if (reduced) return draw(0);
+    if (reduced) return draw(4);
     if (!raf && active && !document.hidden) {
       last = performance.now();
+      fs.acc = 0;
       raf = requestAnimationFrame(frame);
     }
   };
 
-  const onPointer = (e: PointerEvent) => {
-    px = e.clientX / window.innerWidth;
-    lastInput = (performance.now() - t0) / 1000;
+  const poke = (x: number, auto = false) => {
+    fs.px = x;
+    fs.auto = auto;
+    fs.lastMove = performance.now();
   };
+  const onPointer = (e: PointerEvent) => poke(e.clientX / window.innerWidth);
   const onTilt = (e: DeviceOrientationEvent) => {
     if (e.gamma == null) return;
-    tilt = true;
-    px = 0.5 + clamp(e.gamma / 45, -1, 1) * 0.5;
-    lastInput = (performance.now() - t0) / 1000;
+    const x = 0.5 + clamp(e.gamma / 45, -1, 1) * 0.5;
+    // Ignore sensor jitter so holding the phone still still forms the word.
+    if (Math.abs(x - fs.px) < 0.004) return;
+    fs.tilt = true;
+    poke(x);
   };
   const onTouchEnd = (e: TouchEvent) => {
     const DOE = window.DeviceOrientationEvent as unknown as { requestPermission?: () => Promise<string> } | undefined;
@@ -195,13 +198,12 @@ export function startFlatline(cv: HTMLCanvasElement, { reduced, family, word }: 
   };
   const onResize = () => {
     size();
-    if (reduced) draw(0);
+    if (reduced) draw(4);
   };
-  const mo = new MutationObserver(() => reduced && draw(0));
+  const mo = new MutationObserver(() => reduced && draw(4));
 
   size();
-  t0 = performance.now();
-  if (reduced) draw(0);
+  if (reduced) onForm?.((formed = true));
   else {
     window.addEventListener('pointermove', onPointer, { passive: true });
     if (coarse) {
@@ -212,10 +214,13 @@ export function startFlatline(cv: HTMLCanvasElement, { reduced, family, word }: 
   window.addEventListener('resize', onResize);
   document.addEventListener('visibilitychange', wake);
   mo.observe(html, { attributes: true, attributeFilter: ['class'] });
-  document.fonts.load(`900 44px ${family}`).catch(() => {}).finally(() => {
-    buildMask();
-    wake();
-  });
+  document.fonts
+    .load(`900 44px ${family}`)
+    .catch(() => {})
+    .finally(() => {
+      buildMask();
+      wake();
+    });
 
   return {
     setDive(v) {
