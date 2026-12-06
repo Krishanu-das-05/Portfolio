@@ -42,4 +42,6 @@ export const resume = {
   education: 'B.Tech, Computer Science, VIT Vellore (2020–2024) · Research internship, IIT Roorkee',
   headings: { experience: 'EXPERIENCE', projects: 'PROJECTS', writing: 'WRITING', skills: 'SKILLS · EDUCATION' },
   print: 'print / save as PDF',
+  /** Method.dc.html's toggle label for leaving résumé mode. */
+  back: '← BACK TO THE TRIP',
 };

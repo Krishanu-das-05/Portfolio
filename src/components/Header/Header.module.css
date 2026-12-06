@@ -1,87 +1,76 @@
-.header {
+.nav {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   z-index: 50;
-  height: var(--header-h);
+  min-height: var(--header-h);
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 0 var(--gutter);
-  pointer-events: none;
+  gap: 18px;
+  padding: 8px 3vw;
+  font: 700 12px var(--f-mono);
+  letter-spacing: 0.12em;
+  background: var(--pan);
+  border-bottom: 1px solid var(--line);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
 }
 
-.pill {
-  pointer-events: auto;
-  border-radius: 999px;
-}
-
-.logo {
-  padding: 8px 16px;
-  font-weight: 900;
-  letter-spacing: -0.02em;
+.brand {
+  margin-right: auto;
+  font: 900 15px var(--f-display);
+  letter-spacing: 0.02em;
+  color: var(--fg);
   text-decoration: none;
   white-space: nowrap;
 }
 
-.paren {
+.brand span {
   font-weight: 400;
   color: var(--mut);
 }
 
-.nav ul {
-  display: flex;
-  gap: 2px;
-  margin: 0;
-  padding: 3px;
-  list-style: none;
-}
-
-.nav a {
-  display: block;
-  padding: 6px 12px;
-  border-radius: 999px;
-  font-family: var(--f-mono);
-  font-weight: 700;
-  font-size: 12px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+.l {
+  color: var(--fg);
   text-decoration: none;
-  transition: background 0.2s var(--ease-ui);
+  text-transform: uppercase;
+  opacity: 0.8;
 }
 
-.nav a:hover {
-  background: var(--line);
+.l:hover {
+  opacity: 1;
+  color: var(--ac);
 }
 
-.right {
-  display: flex;
-  gap: 10px;
-  margin-left: auto;
-}
-
-.resume {
-  display: flex;
+.pill {
+  display: inline-flex;
   align-items: center;
-  padding: 8px 16px;
+  min-height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  background: var(--pan);
+  color: var(--fg);
+  font: 700 11px var(--f-mono);
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.pill[aria-pressed='true'] {
   background: var(--ac);
   color: var(--on-ac);
-  font-family: var(--f-mono);
-  font-weight: 700;
-  font-size: 12px;
-  letter-spacing: 0.14em;
-  text-decoration: none;
 }
 
-@media (max-width: 900px) {
-  .nav {
+@media (max-width: 860px) {
+  .l {
     display: none;
   }
-}
-
-@media (max-width: 480px) {
-  .paren {
-    display: none;
+  .nav {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .brand {
+    flex: 1 0 100%;
   }
 }

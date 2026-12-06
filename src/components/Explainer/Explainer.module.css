@@ -1,0 +1,223 @@
+/* Shared by the EventLoop and AgentLoop explainers (reference site .xp). */
+.xp {
+  margin-top: 50px;
+  padding: 24px;
+  scroll-margin-top: calc(var(--header-h) + 16px);
+}
+
+.lab {
+  margin: 0;
+  font: 700 12px var(--f-mono);
+  letter-spacing: 0.16em;
+  color: var(--ac);
+}
+
+.sublab {
+  margin: 16px 0 0;
+  font: 700 12px var(--f-mono);
+  letter-spacing: 0.14em;
+  color: var(--mut);
+}
+
+.title {
+  margin: 12px 0 0;
+  font-size: clamp(30px, 3.6vw, 52px);
+  line-height: 0.98;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  text-transform: lowercase;
+}
+
+.tabs,
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.tb {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--fg);
+  font: 700 12px var(--f-mono);
+  letter-spacing: 0.08em;
+  cursor: pointer;
+}
+
+.tb[aria-pressed='true'] {
+  background: var(--fg);
+  color: var(--bg);
+}
+
+.go {
+  background: var(--ac);
+  border-color: var(--ac);
+  color: var(--on-ac);
+}
+
+.code {
+  margin: 14px 0 0;
+  padding: 16px;
+  border: 1px solid var(--line);
+  font: 400 14px/1.6 var(--f-mono);
+  color: var(--fg);
+  overflow-x: auto;
+}
+
+.rq {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin: 8px 0;
+  font: 400 12px var(--f-mono);
+}
+
+.name {
+  width: 56px;
+  flex: none;
+  color: var(--mut);
+}
+
+.tr {
+  position: relative;
+  flex: 1;
+  height: 18px;
+  background: color-mix(in srgb, var(--fg) 8%, transparent);
+}
+
+.bar {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  transition:
+    left 0.6s var(--ease-ui),
+    width 0.6s var(--ease-ui);
+}
+
+.wait {
+  background: repeating-linear-gradient(45deg, color-mix(in srgb, var(--fg) 22%, transparent) 0 4px, transparent 4px 8px);
+}
+
+.ms {
+  width: 64px;
+  flex: none;
+  text-align: right;
+}
+
+.note {
+  max-width: 760px;
+  margin: 18px 0 0;
+  font-size: clamp(16px, 1.35vw, 20px);
+  line-height: 1.55;
+}
+
+.small {
+  font-size: 15px;
+}
+
+.nodes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 22px;
+}
+
+.nodewrap {
+  display: flex;
+  align-items: center;
+  flex: 1 1 auto;
+}
+
+.nodewrap:last-child {
+  flex: 0 0 auto;
+}
+
+.nd {
+  min-width: 116px;
+  padding: 14px 16px;
+  border-width: 2px;
+  font: 700 10px var(--f-mono);
+  color: var(--mut);
+  transition:
+    border-color 0.4s,
+    box-shadow 0.4s;
+}
+
+.wire {
+  flex: 1;
+  min-width: 14px;
+  height: 2px;
+  margin: 0 4px;
+  opacity: 0.6;
+  background: repeating-linear-gradient(90deg, var(--ac) 0 8px, transparent 8px 16px);
+  background-size: 16px 2px;
+  animation: flow 1s linear infinite;
+}
+
+@keyframes flow {
+  to {
+    background-position: 16px 0;
+  }
+}
+
+.step {
+  margin: 20px 0 0;
+  font: 700 12px var(--f-mono);
+  letter-spacing: 0.14em;
+  color: var(--ac);
+}
+
+.text {
+  margin: 8px 0 0;
+  font: 800 22px var(--f-mono);
+  overflow-wrap: anywhere;
+}
+
+.ctx {
+  display: flex;
+  height: 22px;
+  margin-top: 10px;
+  background: color-mix(in srgb, var(--fg) 8%, transparent);
+}
+
+.ctx i {
+  display: block;
+  height: 100%;
+  transition: width 0.5s;
+}
+
+.log {
+  max-height: 220px;
+  margin: 12px 0 0;
+  padding: 0;
+  overflow: auto;
+  list-style: none;
+  font: 400 13px var(--f-mono);
+}
+
+.log li {
+  display: flex;
+  gap: 12px;
+  padding: 5px 0;
+  border-bottom: 1px dashed var(--line);
+}
+
+.who {
+  flex: none;
+  width: 52px;
+  font-weight: 700;
+}
+
+.k {
+  margin-left: auto;
+  color: var(--mut);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wire {
+    animation: none;
+  }
+}

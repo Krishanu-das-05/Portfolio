@@ -106,13 +106,23 @@
   box-shadow: 0 0 12px var(--c);
 }
 
-.path {
-  margin: 18px 0 0;
-  padding: 10px 14px;
-  font-size: 13px;
-  line-height: 1.6;
+.cue {
+  position: absolute;
+  right: 5vw;
+  bottom: calc(var(--np-h) + 7vh);
+  font: 700 11px var(--f-mono);
+  letter-spacing: 0.3em;
+  writing-mode: vertical-rl;
+  color: var(--mut);
+  opacity: var(--hint, 1);
+  transition: opacity 0.6s var(--ease-ui);
 }
 
-.path b {
-  color: var(--ac);
+/* Phones: no room for the vertical cue at the edge, so it sits under the path line. */
+@media (max-width: 767px) {
+  .cue {
+    position: static;
+    margin-top: 16px;
+    writing-mode: horizontal-tb;
+  }
 }

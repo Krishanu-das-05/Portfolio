@@ -30,7 +30,10 @@ There is no ESLint: `eslint-config-next@15` only supports ESLint 9, which is dep
 ## Rules
 
 - Public data only: no FactoryMind hall IDs, schema/instance names or colleagues' names anywhere in the repo.
-- Every control is a real `<button>`/`<a>`; no global key handlers; canvases are `aria-hidden` with DOM text equivalents.
+- Every control is a real `<button>`/`<a>`; canvases are `aria-hidden` with DOM text equivalents.
+- One global key handler only, approved by Krishanu and owned by `components/Terminal`: backtick toggles the terminal, 1–8 / Q–I hit the pads. It ignores inputs and modifier keys. Add no others.
+- Sound is plain Web Audio (`lib/audio.ts`, ported from the reference site); no audio library.
+- Routes: `/`, `/resume` (prints to one page on A4 and Letter), `/work/factorymind`, `/work/url-shortener`, `/notes/agent-loop`.
 - One PR per milestone, from a `milestone/N-*` branch.
 
 ## Visual checks

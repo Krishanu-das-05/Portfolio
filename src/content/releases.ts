@@ -218,3 +218,20 @@ export const drumPads: DrumPad[] = [
     label: "riser"
   }
 ];
+
+/** Pad-controller chrome, from design/prototypes/Pads.dc.html and design/reference-source/site.src.html. */
+export const pads = {
+  head: 'KD · PADS',
+  idle: 'TAP A PAD',
+  soundOn: 'SOUND ON',
+  soundOff: 'SOUND OFF · ENABLE IN NAV',
+  keys: 'keys: 1–8 play the releases · Q W E R T Y U I play drums and fx',
+  link: 'full release →',
+  groupLabel: 'Pads',
+  play: 'Play',
+  drum: 'DRUM',
+  fx: 'FX',
+};
+
+/** Keyboard map from the reference site: 1–8 hit the releases, Q–I the drum and FX pads. */
+export const padKeys = [...'12345678', ...'qwertyui'];

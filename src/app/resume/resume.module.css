@@ -1,0 +1,156 @@
+/* Paper colours are fixed: résumé mode ignores LED / ACID / INK. */
+.page {
+  min-height: 100vh;
+  background: #f7f6f2;
+  color: #111;
+  font-family: var(--f-display);
+}
+
+.paper {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 64px 24px 96px;
+}
+
+.back {
+  display: inline-block;
+  margin-bottom: 32px;
+  font: 700 12px var(--f-mono);
+  letter-spacing: 0.1em;
+  color: #111;
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  padding-bottom: 18px;
+  border-bottom: 2px solid #111;
+}
+
+.name {
+  margin: 0;
+  font-size: 44px;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+}
+
+.role {
+  margin: 6px 0 0;
+  font-size: 17px;
+}
+
+.contacts {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  font: 400 13px/1.7 var(--f-mono);
+  text-align: right;
+}
+
+.contacts a {
+  color: #111;
+}
+
+.h {
+  margin: 28px 0 12px;
+  font: 700 12px var(--f-mono);
+  letter-spacing: 0.16em;
+  color: #444;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 18px;
+}
+
+.when {
+  font: 400 13px var(--f-mono);
+}
+
+.roles {
+  margin: 4px 0 0;
+  font-size: 15px;
+  color: #444;
+}
+
+.list {
+  margin: 10px 0 0;
+  padding-left: 20px;
+  font-size: 15.5px;
+  line-height: 1.6;
+}
+
+.p {
+  margin: 0 0 10px;
+  font-size: 15.5px;
+  line-height: 1.6;
+}
+
+.print {
+  margin-top: 32px;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 2px solid #111;
+  background: #111;
+  color: #f7f6f2;
+  font: 700 13px var(--f-mono);
+  cursor: pointer;
+}
+
+.print:focus-visible,
+.back:focus-visible {
+  outline-color: #111;
+}
+
+/* One page on A4 or Letter: tighter type, no chrome. */
+@page {
+  margin: 12mm;
+}
+
+@media print {
+  .noprint {
+    display: none !important;
+  }
+  .page {
+    min-height: 0;
+    background: #fff;
+  }
+  .paper {
+    max-width: none;
+    padding: 0;
+  }
+  .name {
+    font-size: 30px;
+  }
+  .row {
+    font-size: 14px;
+  }
+  .h {
+    margin: 14px 0 6px;
+    font-size: 10px;
+    color: #000;
+  }
+  .roles,
+  .when,
+  .contacts {
+    font-size: 10.5px;
+  }
+  .list,
+  .p {
+    font-size: 10.5px;
+    line-height: 1.45;
+  }
+  .list {
+    margin-top: 6px;
+  }
+  .paper a {
+    color: #000;
+    text-decoration: none;
+  }
+}

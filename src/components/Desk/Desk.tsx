@@ -3,6 +3,7 @@
 import { useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from 'react';
 import { cites, projects, rules } from '@/content/rules';
 import { pulse } from '@/gl/bus';
+import { play, wake } from '@/lib/audio';
 import styles from './Desk.module.css';
 
 const OFF_KNOB = '#C9C6D2';
@@ -19,8 +20,11 @@ export function Desk() {
   const cur = rules[sel]!;
 
   const solo = (i: number) => {
+    const r = rules[i]!;
     setSel(i);
-    pulse(rules[i]!.hue);
+    wake();
+    play('chord', r.chord);
+    pulse(r.hue);
   };
 
   const onKey = (e: KeyboardEvent) => {

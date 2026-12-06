@@ -60,7 +60,7 @@ export function Track() {
       <div className={styles.beats}>
         <div className={styles.fill} style={{ width: `${((b + 1) / beatNames.length) * 100}%` }} aria-hidden="true" />
         {beatNames.map((n, i) => (
-          <button key={n} type="button" className={styles.bt} aria-pressed={i === b} data-past={i <= b || undefined} onClick={() => go(i)}>
+          <button key={n} type="button" className={styles.bt} aria-pressed={i === b} data-past={i <= b || undefined} onClick={() => go(i, false)}>
             0{i + 1} {n}
           </button>
         ))}
@@ -74,6 +74,7 @@ export function Track() {
             <article
               key={`${tr.key}-${i}`}
               className={`${styles.card} glass`}
+              data-front={front || undefined}
               aria-hidden={!front}
               inert={!front}
               style={{

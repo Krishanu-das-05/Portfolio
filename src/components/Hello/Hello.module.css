@@ -1,12 +1,5 @@
 .hello {
-  padding-top: 20vh;
-  padding-bottom: calc(var(--np-h) + 14vh);
-  text-align: center;
-}
-
-.path {
-  margin: 28px 0 0;
-  font-size: 13px;
+  padding-bottom: 16vh;
 }
 
 .wall {
@@ -39,16 +32,37 @@
   }
 }
 
-.email {
+.mail {
   display: inline-block;
-  margin-top: 40px;
-  font-size: clamp(28px, 4vw, 56px);
+  margin-top: 24px;
+  padding: 6px 12px;
+  font-size: clamp(24px, 4.6vw, 72px);
   font-weight: 900;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.04em;
+  color: var(--fg);
+  text-decoration: none;
+  border-bottom: 4px solid var(--ac);
   overflow-wrap: anywhere;
 }
 
 .links {
-  margin: 22px 0 0;
-  font-size: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+.tb {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  font: 700 12px var(--f-mono);
+  letter-spacing: 0.08em;
+  color: var(--fg);
+  text-decoration: none;
+}
+
+.tb:hover {
+  color: var(--ac);
 }
