@@ -1,0 +1,11 @@
+.path {
+  display: inline-block;
+  margin: 18px 0 0;
+  padding: 10px 14px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.path b {
+  color: var(--ac);
+}

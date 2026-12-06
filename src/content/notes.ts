@@ -1,4 +1,7 @@
-/** Source: design/prototypes/Method.dc.html (notes section). */
+/**
+ * Source: design/prototypes/Method.dc.html (notes section); the LIVE row and "all posts" link
+ * follow design/reference-source/site.src.html, where the agent loop sits inline in Notes.
+ */
 export type Note = { date: string; title: string; href?: string };
 
 export const notes: Note[] = [
@@ -14,8 +17,10 @@ export const notes: Note[] = [
     title: 'Before trusting a weight edit, I measured the bug it fixes',
     href: 'https://dev.to/krishanu_das/before-trusting-a-weight-edit-i-measured-the-bug-it-fixes-401f',
   },
-  { date: 'LIVE', title: 'The agent loop, step by step: an interactive explainer →', href: '/notes/agent-loop' },
+  { date: 'LIVE', title: 'The agent loop, step by step: an interactive explainer ↓', href: '#agentloop' },
 ];
+
+export const allPosts = { text: 'all posts on dev.to ↗', href: 'https://dev.to/krishanu_das' };
 
 export const worked = {
   label: 'WORKED THROUGH',
@@ -26,5 +31,3 @@ export const worked = {
     { b: 'LLD', t: 'CodeAtlas, a call-graph service built as a five-level ladder' },
   ],
 };
-
-export const eventLoopLabel = 'FROM MY ASYNC NOTES · THE BLOCKING CALL';

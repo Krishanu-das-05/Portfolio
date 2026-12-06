@@ -9,6 +9,8 @@ export type Rule = {
   color: string;
   /** Tunnel HUE set when the rule is soloed. */
   hue: number;
+  /** Chord played on solo (reference site). */
+  chord: number[];
   evidence: { project: string; text: string }[];
 };
 
@@ -32,6 +34,7 @@ export const rules: Rule[] = [
     why: "A model, a query or an estimate is a claim until something checks it. I build the check first.",
     color: "#C6FF3D",
     hue: 0.3,
+    chord: [196,247,294],
     evidence: [
       {
         project: "FACTORYMIND",
@@ -58,6 +61,7 @@ export const rules: Rule[] = [
     why: "Scale I can measure decides the design, not scale I can imagine.",
     color: "#FF3DF2",
     hue: 0.85,
+    chord: [220,262,330],
     evidence: [
       {
         project: "URL SHORTENER",
@@ -84,6 +88,7 @@ export const rules: Rule[] = [
     why: "Agents act. Assume one will do the wrong thing, and decide in advance how far the damage can go.",
     color: "#3DE0FF",
     hue: 0.5,
+    chord: [175,220,262],
     evidence: [
       {
         project: "FACTORYMIND",
@@ -110,6 +115,7 @@ export const rules: Rule[] = [
     why: "If I can’t replay how an answer was made, I can’t fix it when it’s wrong.",
     color: "#FFC53D",
     hue: 0.12,
+    chord: [247,294,370],
     evidence: [
       {
         project: "FACTORYMIND",
@@ -136,6 +142,7 @@ export const rules: Rule[] = [
     why: "My first answer is usually the obvious one. I write down where it broke.",
     color: "#FF7A3D",
     hue: 0.04,
+    chord: [165,208,247],
     evidence: [
       {
         project: "URL SHORTENER",

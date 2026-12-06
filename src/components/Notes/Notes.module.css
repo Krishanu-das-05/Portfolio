@@ -1,0 +1,74 @@
+.list {
+  margin: 36px 0 0;
+  padding: 0 22px;
+  list-style: none;
+}
+
+.list li {
+  display: flex;
+  gap: 20px;
+  align-items: baseline;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: clamp(17px, 1.7vw, 24px);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.list li:last-child {
+  border-bottom: 0;
+}
+
+.dt {
+  flex: none;
+  width: 64px;
+  font: 700 12px var(--f-mono);
+  letter-spacing: 0.1em;
+  color: var(--ac);
+}
+
+.list a {
+  color: var(--fg);
+  text-decoration: none;
+  border-bottom: 2px solid var(--ac);
+}
+
+.all {
+  margin: 14px 0 0;
+}
+
+.all a {
+  display: inline-block;
+  padding: 6px 10px;
+  background: var(--pan);
+  font-weight: 700;
+  color: var(--ac);
+}
+
+/* WORKED THROUGH: label column + items (reference .worked). */
+.worked {
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  gap: 12px 20px;
+  align-items: baseline;
+  margin-top: 50px;
+  padding: 24px;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.worked b {
+  font: 700 12px var(--f-mono);
+  letter-spacing: 0.14em;
+  color: var(--ac);
+}
+
+.row {
+  display: contents;
+}
+
+@media (max-width: 620px) {
+  .worked {
+    grid-template-columns: 1fr;
+  }
+}

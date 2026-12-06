@@ -1,58 +1,25 @@
-.bar {
+.now {
   position: fixed;
-  left: var(--gutter);
-  right: var(--gutter);
+  z-index: 15;
+  left: 3vw;
   bottom: 14px;
-  z-index: 50;
-  height: var(--np-h);
-  display: flex;
-  align-items: center;
-  gap: 24px;
-  padding: 0 24px;
-}
-
-.title {
-  margin: 0;
-  flex: 1;
-  min-width: 0;
+  max-width: 70vw;
+  padding: 8px 12px;
+  font: 700 11px var(--f-mono);
+  letter-spacing: 0.12em;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  opacity: 0.92;
+  pointer-events: none;
 }
 
-.label {
-  font-family: var(--f-mono);
-  font-weight: 700;
-  font-size: 12px;
-  letter-spacing: 0.14em;
-  color: var(--mut);
+.now b {
+  color: var(--ac);
 }
 
-.now {
-  margin-left: 10px;
-  font-weight: 800;
-}
-
-.track {
-  flex: 0 0 min(30vw, 360px);
-  height: 4px;
-  background: var(--line);
-  overflow: hidden;
-}
-
-.fill {
-  height: 100%;
-  background: var(--ac);
-  transform: scaleX(0);
-  transform-origin: left;
-}
-
-@media (max-width: 600px) {
-  .bar {
-    padding: 0 16px;
-    gap: 14px;
-  }
-  .track {
-    flex-basis: 22%;
+@media (max-width: 860px) {
+  .now {
+    display: none;
   }
 }

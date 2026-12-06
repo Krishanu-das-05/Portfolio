@@ -15,7 +15,14 @@
   --f-led: var(--font-led), 'Doto', var(--f-mono);
 
   --gutter: clamp(16px, 4vw, 64px);
-  --header-h: 64px;
-  --np-h: 52px;
+  --header-h: 50px;
+  --np-h: 40px;
   --radius: 14px;
+}
+
+/* The nav wraps to two rows below 860 px. */
+@media (max-width: 860px) {
+  :root {
+    --header-h: 90px;
+  }
 }

@@ -1,20 +1,18 @@
 .switch {
   display: flex;
-  gap: 2px;
-  padding: 3px;
-  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--pan);
 }
 
 .btn {
   min-width: 44px;
   min-height: 32px;
-  padding: 4px 10px;
+  padding: 0 10px;
   border: 0;
-  border-radius: 999px;
   background: transparent;
   font-family: var(--f-led);
   font-weight: 900;
-  font-size: 14px;
+  font-size: 13px;
   letter-spacing: 0.06em;
   cursor: pointer;
   transition:

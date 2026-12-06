@@ -1,35 +1,35 @@
 import Link from 'next/link';
 import { enabledSections, features, site } from '@/content/site';
 import { ModeSwitch } from '../ModeSwitch/ModeSwitch';
+import { SoundToggle } from '../SoundToggle/SoundToggle';
+import { Terminal, TerminalButton } from '../Terminal/Terminal';
 import styles from './Header.module.css';
 
+/** One full-width bar with its own backdrop, so content never collides with it (reference nav). */
 export function Header() {
   return (
-    <header className={styles.header}>
-      <a href="/#top" className={`${styles.pill} ${styles.logo} glass`}>
-        krishanu <span className={styles.paren}>(real data)</span>
-      </a>
-      <nav aria-label="Sections" className={`${styles.pill} ${styles.nav} glass`}>
-        <ul>
-          {enabledSections
-            .filter((s) => s.nav)
-            .map((s) => (
-              <li key={s.id}>
-                <a href={`/#${s.id}`}>{s.nav}</a>
-              </li>
-            ))}
-        </ul>
-      </nav>
-      <div className={styles.right}>
-        <div className={`${styles.pill} glass`}>
-          <ModeSwitch />
-        </div>
+    <>
+      <nav aria-label="Primary" className={styles.nav}>
+        <a href="/#top" className={styles.brand}>
+          krishanu <span>(real data)</span>
+        </a>
+        {enabledSections
+          .filter((s) => s.nav)
+          .map((s) => (
+            <a key={s.id} className={styles.l} href={`/#${s.id}`}>
+              {s.nav}
+            </a>
+          ))}
+        <ModeSwitch />
+        <SoundToggle className={styles.pill} />
         {features.resume && (
-          <Link href="/resume" className={`${styles.pill} ${styles.resume}`}>
+          <Link href="/resume" className={styles.pill}>
             {site.resumeLabel}
           </Link>
         )}
-      </div>
-    </header>
+        <TerminalButton className={styles.pill} />
+      </nav>
+      <Terminal />
+    </>
   );
 }
