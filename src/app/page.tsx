@@ -6,10 +6,18 @@ import { MotionBanner } from '@/components/MotionBanner/MotionBanner';
 import { NowPlaying } from '@/components/NowPlaying/NowPlaying';
 import { Section } from '@/components/Section/Section';
 import { Stage } from '@/components/Stage/Stage';
+import { Stems } from '@/components/Stems/Stems';
+import { Track } from '@/components/Track/Track';
 import { enabledSections, type Section as SectionData } from '@/content/site';
 
 const pieces: Partial<Record<SectionData['id'], React.ReactNode>> = {
   method: <Desk />,
+  tracks: (
+    <>
+      <Track />
+      <Stems />
+    </>
+  ),
 };
 
 export default function Home() {

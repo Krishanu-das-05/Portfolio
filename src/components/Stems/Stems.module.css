@@ -1,0 +1,211 @@
+.stems {
+  margin-top: 60px;
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.lab {
+  margin: 0;
+  padding: 9px 13px;
+  color: var(--ac);
+  letter-spacing: 0.2em;
+}
+
+.write {
+  padding: 9px 13px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ac);
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.tb {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  background: var(--pan);
+  color: var(--fg);
+  font-family: var(--f-mono);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+
+.tb[aria-pressed='true'] {
+  background: var(--fg);
+  color: var(--bg);
+}
+
+.nodes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  row-gap: 12px;
+  margin-top: 28px;
+  perspective: 1000px;
+}
+
+.nodewrap {
+  display: flex;
+  align-items: center;
+  flex: 1 1 auto;
+}
+
+.nodewrap:last-child {
+  flex: 0 0 auto;
+}
+
+.nd {
+  min-width: 116px;
+  padding: 14px 16px;
+  border-width: 2px;
+  transition:
+    border-color 0.4s,
+    box-shadow 0.4s,
+    opacity 0.4s,
+    transform 0.4s;
+}
+
+.a {
+  font: 700 10px var(--f-mono);
+  color: var(--mut);
+}
+
+.b {
+  margin-top: 3px;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.c {
+  margin-top: 3px;
+  font: 400 11px var(--f-mono);
+  color: var(--mut);
+}
+
+.wire {
+  flex: 1;
+  min-width: 14px;
+  height: 2px;
+  margin: 0 4px;
+  background: repeating-linear-gradient(90deg, var(--ac) 0 8px, transparent 8px 16px);
+  background-size: 16px 2px;
+  animation: flow 1s linear infinite;
+  transition: opacity 0.4s;
+}
+
+@keyframes flow {
+  to {
+    background-position: 16px 0;
+  }
+}
+
+.two {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  margin-top: 30px;
+}
+
+.info,
+.numbox {
+  flex: 1 1 400px;
+  min-width: 0;
+  padding: 24px;
+}
+
+.tag {
+  margin: 0;
+  font: 700 12px var(--f-mono);
+  letter-spacing: 0.14em;
+  color: var(--ac);
+}
+
+.title {
+  margin: 10px 0 0;
+  font-size: clamp(24px, 2.6vw, 34px);
+  line-height: 1.05;
+  font-weight: 800;
+}
+
+.steps {
+  margin: 16px 0 0;
+  padding-left: 22px;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.steps li {
+  padding: 3px 0;
+}
+
+.nl {
+  margin: 0;
+  color: var(--mut);
+}
+
+.nums {
+  margin: 6px 0 0;
+}
+
+.r {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px dashed var(--line);
+  font: 400 13.5px var(--f-mono);
+}
+
+.r dt {
+  color: var(--mut);
+}
+
+.r dd {
+  margin: 0;
+  color: var(--ac);
+  text-align: right;
+}
+
+@media (max-width: 767px) {
+  .nodewrap {
+    flex: 1 1 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .wire {
+    width: 2px;
+    height: 14px;
+    min-width: 0;
+    margin: 4px auto;
+    background: repeating-linear-gradient(180deg, var(--ac) 0 8px, transparent 8px 16px);
+    background-size: 2px 16px;
+    animation-name: flow-v;
+  }
+  @keyframes flow-v {
+    to {
+      background-position: 0 16px;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wire {
+    animation: none;
+  }
+}

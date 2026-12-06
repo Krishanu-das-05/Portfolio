@@ -1,0 +1,83 @@
+.main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: calc(var(--header-h) + 10vh) var(--gutter) 14vh;
+}
+
+.chip {
+  display: inline-block;
+  margin: 0;
+  padding: 9px 13px;
+  color: var(--ac);
+  letter-spacing: 0.2em;
+}
+
+.title {
+  margin-top: 18px;
+  font-size: clamp(40px, 7vw, 112px);
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+  text-transform: lowercase;
+}
+
+.beat {
+  margin-top: 48px;
+  padding: 32px;
+  scroll-margin-top: var(--header-h);
+}
+
+.k {
+  margin: 0;
+  font: 700 12px var(--f-mono);
+  letter-spacing: 0.14em;
+  color: var(--ac);
+}
+
+.hd {
+  scroll-margin-top: calc(var(--header-h) + 80px);
+  margin: 10px 0 0;
+  font-size: clamp(28px, 3.4vw, 48px);
+  line-height: 1.02;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+.body {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 26px;
+  margin-top: 8px;
+}
+
+.pts {
+  flex: 1 1 380px;
+  min-width: 0;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pts li {
+  padding: 10px 0;
+  border-bottom: 1px dashed var(--line);
+  font-size: 18px;
+  line-height: 1.55;
+}
+
+.pts li::before {
+  content: '› ';
+  font-family: var(--f-mono);
+  color: var(--ac2);
+}
+
+.art {
+  flex: 1 1 360px;
+  min-width: 0;
+  margin: 8px 0 0;
+  align-self: center;
+  padding: 20px;
+  border: 1px solid var(--line);
+  font: 400 12.5px/1.5 var(--f-mono);
+  color: var(--ac);
+  overflow: auto;
+}
