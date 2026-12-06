@@ -102,9 +102,9 @@ export function AgentLoop() {
           .map((x, j) => (
             <li key={j} style={{ opacity: j === ai ? 1 : 0.6 }}>
               <span className={styles.who} style={{ color: agentLoop.colors[x.k] }}>
-                {x.who.slice(0, 5)}
+                {x.who}
               </span>
-              <span>{x.text}</span>
+              <span className={styles.what}>{x.text}</span>
               <span className={styles.k}>+{x.tok}</span>
             </li>
           ))

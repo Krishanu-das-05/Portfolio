@@ -51,14 +51,16 @@ export const releases: Release[] = [
       246.9,
       293.7
     ],
-    desc: "Same tasks, same model, different agent harnesses. Six subsystems you can swap one at a time.",
+    // Description wording from Krishanu.
+    desc: "Agent harness with record and replay at the model-client boundary: recorded runs replay identically without network calls and any divergence fails loudly. Ten tasks with automatic pass/fail checkers, per-run token and cost caps, an eval engine for live runs, and 240 tests in CI.",
     diagram: "tasks ─▶ harness A │ B │ C ─▶ sandbox\n              │\n       event log ─▶ eval ─▶ report",
     notes: [
       "Loop, tools, context, safety, sessions, orchestration",
       "Every model call through one spend-capped key",
       "Built over five Saturdays, v1 scope frozen"
     ],
-    stack: "FastAPI · Postgres · OpenRouter"
+    stack: "FastAPI · Postgres · OpenRouter",
+    href: "https://github.com/Krishanu-das-05/harness-lab"
   },
   {
     cat: "KD003",
@@ -72,7 +74,8 @@ export const releases: Release[] = [
       277.2,
       370
     ],
-    desc: "A data-analyst agent over data you upload: ask in plain language, it writes and runs the SQL. Deployed, then frozen.",
+    // Description wording and live link from Krishanu.
+    desc: "Text-to-SQL agent over uploaded CSV and Excel files, with a six-stage SQL guard (read-only, table allowlist, row and cost limits), a query audit log and per-dataset database isolation.",
     diagram: "upload ─▶ ingest ─▶ schema\n                     │\nquestion ─▶ text→SQL ─▶ run ─▶ answer",
     notes: [
       "Live on Vercel with synthetic demo data only",
@@ -80,7 +83,7 @@ export const releases: Release[] = [
       "Shipped, frozen, credentials rotated, moved on"
     ],
     stack: "FastAPI · Supabase · Vercel · OpenRouter",
-    href: "https://github.com/Krishanu-das-05/QueryPilot"
+    href: "https://querypilot-omega.vercel.app"
   },
   {
     cat: "KD004",
