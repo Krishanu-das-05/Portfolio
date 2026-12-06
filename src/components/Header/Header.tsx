@@ -11,7 +11,7 @@ export function Header() {
     <>
       <nav aria-label="Primary" className={styles.nav}>
         <a href="/#top" className={styles.brand}>
-          krishanu <span>(real data)</span>
+          krishanu
         </a>
         {enabledSections
           .filter((s) => s.nav)
