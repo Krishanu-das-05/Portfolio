@@ -1,0 +1,39 @@
+.heading {
+  margin: 0;
+  font-weight: 900;
+  font-size: clamp(44px, 8.4vw, 136px);
+  line-height: 0.88;
+  letter-spacing: -0.04em;
+  text-transform: lowercase;
+  perspective: 800px;
+}
+
+.word {
+  display: inline-block;
+  white-space: pre;
+}
+
+.ch {
+  display: inline-block;
+  transform-origin: 50% 100%;
+}
+
+.heading[data-armed] .ch {
+  opacity: 0;
+  transform: translateY(60%) rotateX(-80deg);
+}
+
+.heading[data-in] .ch {
+  opacity: 1;
+  transform: none;
+  transition:
+    transform 0.7s var(--ease-ui),
+    opacity 0.5s var(--ease-ui);
+  transition-delay: calc(var(--i) * 35ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heading[data-armed] .ch {
+    transform: none;
+  }
+}

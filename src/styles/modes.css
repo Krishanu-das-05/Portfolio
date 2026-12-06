@@ -1,0 +1,45 @@
+/* A mode swaps colour tokens and the shader's post pass, never the layout. */
+html.led {
+  --bg: #050505;
+  --fg: #f5f1e6;
+  --mut: #b0aa9c;
+  --pan: rgba(6, 6, 6, 0.8);
+  --line: rgba(255, 255, 255, 0.14);
+  --ac: #ffc53d;
+  --ac2: #ff2e88;
+  --on-ac: #0a0a0a;
+  --dim: 0.35;
+  --wall: var(--p4);
+  --wall-glow: 0 0 40px var(--p4);
+  color-scheme: dark;
+}
+
+html.acid {
+  --bg: #0a0210;
+  --fg: #fff3e6;
+  --mut: #dccbe8;
+  --pan: rgba(12, 3, 22, 0.78);
+  --line: rgba(255, 255, 255, 0.2);
+  --ac: #c6ff3d;
+  --ac2: #ff3df2;
+  --on-ac: #0a0a0a;
+  --dim: 0.3;
+  --wall: var(--p4);
+  --wall-glow: 0 0 40px var(--p4);
+  color-scheme: dark;
+}
+
+html.ink {
+  --bg: #f2f1ed;
+  --fg: #0a0a0a;
+  --mut: #4a4944;
+  --pan: rgba(242, 241, 237, 0.9);
+  --line: rgba(0, 0, 0, 0.18);
+  --ac: #0a0a0a;
+  --ac2: #0a0a0a;
+  --on-ac: #f2f1ed;
+  --dim: 0;
+  --wall: #0a0a0a;
+  --wall-glow: none;
+  color-scheme: light;
+}
