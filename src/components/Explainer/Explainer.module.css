@@ -205,13 +205,21 @@
   border-bottom: 1px dashed var(--line);
 }
 
+/* Full role label (SYSTEM, MODEL, TOOL…) in its own column; the step text wraps beside it. */
 .who {
   flex: none;
-  width: 52px;
+  width: 7ch;
   font-weight: 700;
 }
 
+.what {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
 .k {
+  flex: none;
   margin-left: auto;
   color: var(--mut);
 }

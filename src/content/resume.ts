@@ -8,6 +8,8 @@ export const resume = {
     { label: 'krishanu05.das@gmail.com', href: 'mailto:krishanu05.das@gmail.com' },
     { label: 'github.com/Krishanu-das-05', href: 'https://github.com/Krishanu-das-05' },
     { label: 'dev.to/krishanu_das', href: 'https://dev.to/krishanu_das' },
+    // URL from Krishanu.
+    { label: 'linkedin.com/in/krishanu-das-070a87202', href: 'https://linkedin.com/in/krishanu-das-070a87202' },
   ],
   experience: [
     {

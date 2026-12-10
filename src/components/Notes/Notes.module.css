@@ -19,9 +19,11 @@
   border-bottom: 0;
 }
 
+/* Fits "Sep 2026" on one line. */
 .dt {
   flex: none;
-  width: 64px;
+  width: 84px;
+  white-space: nowrap;
   font: 700 12px var(--f-mono);
   letter-spacing: 0.1em;
   color: var(--ac);

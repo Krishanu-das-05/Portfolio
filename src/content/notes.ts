@@ -1,23 +1,28 @@
 /**
- * Source: design/prototypes/Method.dc.html (notes section); the LIVE row and "all posts" link
- * follow design/reference-source/site.src.html, where the agent loop sits inline in Notes.
+ * Source: design/prototypes/Method.dc.html (notes section). Dates carry the full year.
+ * The LIVE row links to the standalone explainer at /notes/agent-loop, as FLOW.md intends
+ * (Method.dc.html points it at the AgentLoop page, not an in-page anchor).
  */
 export type Note = { date: string; title: string; href?: string };
 
 export const notes: Note[] = [
   {
-    date: 'SEP 26',
+    date: 'Sep 2026',
     title: 'Designing a URL shortener from first principles (and the hashing trap I fell into)',
     href: 'https://dev.to/krishanu_das/designing-a-url-shortener-from-first-principles-and-the-hashing-trap-i-fell-into-2g6h',
   },
-  // The post link is an open item; the prototype points at the dev.to profile, so no link until supplied.
-  { date: 'OCT 26', title: 'Designing a rate limiter for an SMS API: the mistakes I made along the way' },
   {
-    date: 'NOV 26',
+    date: 'Oct 2026',
+    title: 'Designing a rate limiter for an SMS API: the mistakes I made along the way',
+    // URL from Krishanu.
+    href: 'https://dev.to/krishanu_das/designing-a-rate-limiter-for-an-sms-api-the-mistakes-i-made-along-the-way-1j6i',
+  },
+  {
+    date: 'Nov 2026',
     title: 'Before trusting a weight edit, I measured the bug it fixes',
     href: 'https://dev.to/krishanu_das/before-trusting-a-weight-edit-i-measured-the-bug-it-fixes-401f',
   },
-  { date: 'LIVE', title: 'The agent loop, step by step: an interactive explainer ↓', href: '#agentloop' },
+  { date: 'LIVE', title: 'The agent loop, step by step: an interactive explainer →', href: '/notes/agent-loop' },
 ];
 
 export const allPosts = { text: 'all posts on dev.to ↗', href: 'https://dev.to/krishanu_das' };

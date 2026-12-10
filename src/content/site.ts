@@ -3,7 +3,8 @@
  * hello) and design/reference-source/site.src.html (the five hero words, page description).
  */
 export const site = {
-  title: 'krishanu (real data)',
+  /** Browser-tab and share title (Krishanu's wording). */
+  title: 'Krishanu Das · Portfolio',
   description: 'Krishanu Das builds agent systems on real data. Five rules, applied everywhere.',
   tag: 'KRISHANU DAS · APPLIED AI ENGINEER · BENGALURU',
   name: 'krishanu das.',
@@ -15,6 +16,8 @@ export const site = {
   links: [
     { label: 'github ↗', href: 'https://github.com/Krishanu-das-05' },
     { label: 'dev.to ↗', href: 'https://dev.to/krishanu_das' },
+    // URL from Krishanu.
+    { label: 'linkedin ↗', href: 'https://linkedin.com/in/krishanu-das-070a87202' },
   ],
   hello: { heading: 'let’s build something measured.', resume: 'résumé' },
   wall: ['measure', 'right-size', 'contain', 'replay', 'doubt', 'say hi'],
