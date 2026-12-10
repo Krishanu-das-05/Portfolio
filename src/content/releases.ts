@@ -97,13 +97,15 @@ export const releases: Release[] = [
       293.7,
       392
     ],
-    desc: "Reads an arXiv paper, works out its core mechanism, and animates it in Manim.",
+    // Description wording and link from Krishanu.
+    desc: "Open-source pipeline that reads arXiv papers and generates Manim animations of their core mechanisms, using a LangGraph comprehension pipeline.",
     diagram: "pdf ─▶ comprehend ─▶ plan\n                     │\n  mp4 ◀── manim ◀────┘",
     notes: [
       "LangGraph comprehension pipeline",
       "Output is an animation, not a summary"
     ],
-    stack: "LangGraph · Manim"
+    stack: "LangGraph · Manim",
+    href: "https://github.com/Krishanu-das-05/Paper-to-repo"
   },
   {
     cat: "KD005",
@@ -117,13 +119,15 @@ export const releases: Release[] = [
       329.6,
       440
     ],
-    desc: "A multi-agent framework pulled out of production work and open-sourced.",
+    // Description wording and link from Krishanu.
+    desc: "Open-source, domain-agnostic multi-agent framework.",
     diagram: "orchestrator ─▶ agent ─▶ tools\n      │         agent ─▶ tools\n      └──────── agent ─▶ tools",
     notes: [
       "Extracted from a production multi-agent system",
       "Open-sourced so it works outside manufacturing"
     ],
-    stack: "Python · multi-agent"
+    stack: "Python · multi-agent",
+    href: "https://github.com/Krishanu-das-05/agent-platform"
   },
   {
     cat: "KD006",
@@ -137,13 +141,15 @@ export const releases: Release[] = [
       246.9,
       329.6
     ],
-    desc: "A social deduction game where LLM agents bluff, accuse and vote each other out.",
+    // Description wording and link from Krishanu.
+    desc: "A multi-agent social deduction game built with Podman, Supabase and Azure OpenAI.",
     diagram: "night ─▶ agents scheme\n day  ─▶ accuse ─▶ vote ─▶ eliminate",
     notes: [
       "Hidden roles, played entirely by agents",
       "Runs in containers"
     ],
-    stack: "Supabase · Azure OpenAI · Podman"
+    stack: "Supabase · Azure OpenAI · Podman",
+    href: "https://github.com/Krishanu-das-05/Wolf-Den"
   },
   {
     cat: "KD007",
@@ -157,7 +163,8 @@ export const releases: Release[] = [
       261.6,
       349.2
     ],
-    desc: "A generative-art language in Rust, targeting WebAssembly so programs draw in the browser.",
+    // Description wording from Krishanu. No link: no public lumen repo on the account.
+    desc: "A generative art language in Rust, with a WebAssembly and Next.js frontend.",
     diagram: "source ─▶ lexer ─▶ parser ─▶ eval\n                              │\n                        wasm ─▶ canvas",
     notes: [
       "A language, built to learn the language"
@@ -176,7 +183,8 @@ export const releases: Release[] = [
       246.9,
       329.6
     ],
-    desc: "Before trusting a weight edit to a small model, measure the bug it claims to fix.",
+    // Description wording from Krishanu.
+    desc: "Write-up on measuring the bug a weight edit fixes before trusting the edit.",
     diagram: "baseline ─▶ measure bug\nedited   ─▶ measure bug ─▶ compare",
     notes: [
       "CPU-only, small models",

@@ -11,8 +11,12 @@ export const notes: Note[] = [
     title: 'Designing a URL shortener from first principles (and the hashing trap I fell into)',
     href: 'https://dev.to/krishanu_das/designing-a-url-shortener-from-first-principles-and-the-hashing-trap-i-fell-into-2g6h',
   },
-  // No post link exists anywhere in the code (the prototype points at the dev.to profile), so none until supplied.
-  { date: 'Oct 2026', title: 'Designing a rate limiter for an SMS API: the mistakes I made along the way' },
+  {
+    date: 'Oct 2026',
+    title: 'Designing a rate limiter for an SMS API: the mistakes I made along the way',
+    // URL from Krishanu.
+    href: 'https://dev.to/krishanu_das/designing-a-rate-limiter-for-an-sms-api-the-mistakes-i-made-along-the-way-1j6i',
+  },
   {
     date: 'Nov 2026',
     title: 'Before trusting a weight edit, I measured the bug it fixes',
