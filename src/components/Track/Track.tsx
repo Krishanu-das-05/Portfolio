@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, type KeyboardEvent } from 'react';
-import { beatNames, tracks } from '@/content/tracks';
+import { beatNames, tracks as allTracks, type TrackKey } from '@/content/tracks';
 import { pulse } from '@/gl/bus';
 import styles from './Track.module.css';
 
@@ -11,7 +11,8 @@ const LAST = beatNames.length - 1;
  * Deep tracks (design/prototypes/Track.dc.html): two builds, seven beat cards stacked in
  * depth. The current card is in front, the next three sit behind it, past cards fly up and out.
  */
-export function Track() {
+export function Track({ only }: { only?: TrackKey } = {}) {
+  const tracks = only ? allTracks.filter((t) => t.key === only) : allTracks;
   const [k, setK] = useState(0);
   const [b, setB] = useState(0);
   const tr = tracks[k]!;
@@ -31,7 +32,7 @@ export function Track() {
   return (
     <div className={styles.track} onKeyDown={onKey}>
       <div className={styles.bar}>
-        <div className={styles.group} role="group" aria-label="Track" data-tracktabs>
+        <div className={styles.group} role="group" aria-label="Track" data-tracktabs style={tracks.length < 2 ? { display: "none" } : undefined}>
           {tracks.map((t, i) => (
             <button
               key={t.key}

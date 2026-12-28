@@ -7,8 +7,9 @@ import { useSyncExternalStore } from 'react';
  * library). The context is created on the first user gesture, as autoplay rules require.
  * Sound switches itself on at the first interaction unless the visitor set it by hand.
  */
-type AU = { ac: AudioContext | null; out: GainNode | null; on: boolean; manual: boolean };
-const au: AU = { ac: null, out: null, on: false, manual: false };
+type AU = { ac: AudioContext | null; out: GainNode | null; on: boolean; manual: boolean; nb: AudioBuffer | null; chord: OscillatorNode[] };
+/** One AudioContext, one shared noise buffer, one chord sounding at a time. */
+const au: AU = { ac: null, out: null, on: false, manual: false, nb: null, chord: [] };
 const VOLUME = 0.35;
 const subs = new Set<() => void>();
 
@@ -27,16 +28,19 @@ function ctx() {
   return au.ac;
 }
 
-function noise(a: AudioContext, len: number) {
-  const b = a.createBuffer(1, a.sampleRate * len, a.sampleRate);
-  const d = b.getChannelData(0);
-  for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+function noise(a: AudioContext) {
+  if (!au.nb) {
+    au.nb = a.createBuffer(1, a.sampleRate * 2, a.sampleRate);
+    const d = au.nb.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  }
   const s = a.createBufferSource();
-  s.buffer = b;
+  s.buffer = au.nb;
   return s;
 }
 
 export function play(kind: Voice | string, notes?: number[]) {
+  if (!au.on) return;
   const a = ctx();
   if (!a || !au.out) return;
   const t = a.currentTime;
@@ -52,7 +56,7 @@ export function play(kind: Voice | string, notes?: number[]) {
     o.start(t);
     o.stop(t + 0.5);
   } else if (kind === 'clap' || kind === 'hat' || kind === 'open') {
-    const n = noise(a, 0.5);
+    const n = noise(a);
     const f = a.createBiquadFilter();
     f.type = kind === 'clap' ? 'bandpass' : 'highpass';
     f.frequency.value = kind === 'clap' ? 1500 : 7000;
@@ -73,7 +77,7 @@ export function play(kind: Voice | string, notes?: number[]) {
     o.start(t);
     o.stop(t + 1.3);
   } else if (kind === 'riser') {
-    const n = noise(a, 2);
+    const n = noise(a);
     const f = a.createBiquadFilter();
     f.type = 'bandpass';
     f.Q.value = 6;
@@ -106,6 +110,12 @@ export function play(kind: Voice | string, notes?: number[]) {
   } else if (kind === 'stab') {
     play('chord', [196, 247, 294, 370]);
   } else if (kind === 'chord') {
+    au.chord.forEach((o) => {
+      try {
+        o.stop(t + 0.03);
+      } catch {}
+    });
+    au.chord = [];
     const f = a.createBiquadFilter();
     f.type = 'lowpass';
     f.frequency.setValueAtTime(3200, t);
@@ -126,6 +136,7 @@ export function play(kind: Voice | string, notes?: number[]) {
         og.connect(f);
         o.start(t);
         o.stop(t + 1.9);
+        au.chord.push(o);
       }),
     );
   }

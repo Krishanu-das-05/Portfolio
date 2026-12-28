@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import { AgentLoop } from '@/components/AgentLoop/AgentLoop';
 import { Header } from '@/components/Header/Header';
-import { Stage } from '@/components/Stage/Stage';
 import { agentLoop } from '@/content/agentloop';
 import { site } from '@/content/site';
 import styles from './agent-loop.module.css';
@@ -13,7 +12,6 @@ export default function AgentLoopPage() {
   return (
     <>
       <Header />
-      <Stage hero={false} />
       <main className={styles.main}>
         <AgentLoop />
       </main>
