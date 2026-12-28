@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
 import { Analytics } from '@vercel/analytics/next';
-import { site } from '@/content/site';
+import { meta } from '@/content/portfolio';
 import { DEFAULT_MODE, modeInitScript } from '@/lib/modes';
 import '@/styles/tokens.css';
 import '@/styles/modes.css';
@@ -33,8 +33,8 @@ const led = localFont({
 });
 
 export const metadata: Metadata = {
-  title: site.title,
-  description: site.description,
+  title: meta.title,
+  description: meta.description,
   authors: [{ name: 'Krishanu Das' }],
 };
 

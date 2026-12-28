@@ -3,7 +3,6 @@ import { notFound } from 'next/navigation';
 import { Glass } from '@/components/Glass/Glass';
 import { Header } from '@/components/Header/Header';
 import { SplitHeading } from '@/components/SplitHeading/SplitHeading';
-import { Stage } from '@/components/Stage/Stage';
 import { Stems } from '@/components/Stems/Stems';
 import { section, site } from '@/content/site';
 import { trackBySlug, tracks } from '@/content/tracks';
@@ -29,7 +28,6 @@ export default async function WorkPage({ params }: Params) {
   return (
     <>
       <Header />
-      <Stage hero={false} />
       <main className={styles.main}>
         <Glass as="p" className={`label ${styles.chip}`}>
           {section('tracks').label}

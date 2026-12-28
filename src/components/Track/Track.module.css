@@ -92,7 +92,7 @@
   position: relative;
   margin-top: 22px;
   perspective: 1400px;
-  clip-path: inset(-240px -40px 0 -40px);
+  clip-path: inset(0 -40px 0 -40px);
 }
 
 .card {
@@ -113,6 +113,10 @@
 }
 
 /* The active card is opaque, so the cards stacked behind it never bleed through. */
+.card:not([data-front]) {
+  pointer-events: none;
+}
+
 .card[data-front] {
   position: relative;
   background: var(--bg);

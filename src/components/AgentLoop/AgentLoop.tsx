@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type CSSProperties } from 'react';
 import { agentLoop, steps } from '@/content/agentloop';
 import { pulse } from '@/gl/bus';
 import styles from '../Explainer/Explainer.module.css';
@@ -101,7 +101,7 @@ export function AgentLoop() {
           .slice(0, ai + 1)
           .map((x, j) => (
             <li key={j} style={{ opacity: j === ai ? 1 : 0.6 }}>
-              <span className={styles.who} style={{ color: agentLoop.colors[x.k] }}>
+              <span className={styles.who} data-who style={{ '--who': agentLoop.colors[x.k] } as CSSProperties}>
                 {x.who}
               </span>
               <span className={styles.what}>{x.text}</span>

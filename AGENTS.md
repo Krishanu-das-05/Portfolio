@@ -1,6 +1,6 @@
-# krishanu (real data)
+# Krishanu Das · Portfolio
 
-Personal portfolio for Krishanu Das. Next.js 15 static export (`out/`), TypeScript strict, deployed on Vercel.
+Personal portfolio for Krishanu Das. Next.js 15 static export (`out/`), TypeScript strict, deployed on Vercel (production builds from `main`; every PR gets a preview).
 
 ## Commands
 
@@ -12,30 +12,31 @@ Personal portfolio for Krishanu Das. Next.js 15 static export (`out/`), TypeScri
 
 There is no ESLint: `eslint-config-next@15` only supports ESLint 9, which is deprecated. Typecheck plus build are the gates.
 
-## Design sources (`design/`)
+## Facts and copy
 
-- `design/README.md` and `design/FLOW.md`: the handoff. FLOW.md is the text flow and wins over the original brief where they differ (e.g. hello is unnumbered, stem nodes are CLIENT/EDGE/COMPUTE/CACHE/STORE, the explainer route is `/notes/agent-loop`).
-- `design/prototypes/*.dc.html`: the only source of copy and data. `design/reference-source/site.src.html` is the assembled reference for behaviour and look; where it has copy that the prototypes don't, leave that copy out.
-- Tunnel shader: only the one from `krishanu-concept-reel.html` (already in `src/gl/`). Ignore `design/reference-source/tunnel.js` and any other version.
+- Facts come from `public/Krishanu_Das_Resume.pdf` (Dec 2026) and Krishanu's messages. Invent nothing; anything missing stays out and goes on the open-items list.
+- `src/content/portfolio.ts` is the one content file: every text, number, date, link, label and view of the console, the résumé page/dialog and the metadata. It re-exports the typed modules it builds on (`resume.ts`, `tracks.ts`, `stems.ts`, `eventloop.ts`, `agentloop.ts`, `releases.ts`, `notes.ts`, `rules.ts`). Components hold no facts.
+- `design/` is the original handoff and keeps superseded figures (see `design/README.md`). Never copy facts from it.
 
 ## Layout
 
-- `src/content/`: all copy as typed data, copied from `design/prototypes/`; write nothing new. Missing copy stays out and goes on the open-items list.
-- `src/content/site.ts` `features`: flags for anything waiting on content or a later milestone. If a flag is false, that thing stays out of the DOM.
-- `src/gl/`: tunnel shaders, ported verbatim from `krishanu-concept-reel.html`. Ring and contour masks use `smoothstep(.45,.5,abs(fract(x)-.5))`; never the inverted form.
-- `src/gl/bus.ts`: mutable tunnel state (mode, hue, pulse, scroll, visible). Components write to it; the GL loop reads it every frame.
-- `src/components/Stage`: the fixed visual layer (Flatline canvas, then the tunnel after the hero).
-- `src/fonts/`: woff2 files extracted from the reel (Google Fonts latin subsets, SIL OFL), loaded with `next/font/local` so builds need no network. The corporate proxy breaks `next/font/google`.
+- `/` is the single-screen console (`src/console/`), adapted from `design/console/` to the visitor flow: intro → FactoryMind → projects → explainers + writing → résumé + contact. Each view has its own hash, history entries (back button works) and old anchors map onto them (`viewAliases`, e.g. `/#releases` → `#projects`).
+- `src/console/motion.ts`: every speed and intensity knob for the background tunnel (25% speed, half resolution, 30 fps cap, no pulses, lower contrast/saturation, veil). Change them only there.
+- `src/console/tunnel.ts`: drives the reel's shaders from `src/gl/` (ported verbatim; ring and contour masks use `smoothstep(.45,.5,abs(fract(x)-.5))`, never the inverted form). Pauses when the tab is hidden; draws a still frame when motion is off or `prefers-reduced-motion` is set.
+- Reused components: `Track` (`only` prop for one track), `Stems`, `EventLoop`, `AgentLoop`, `ResumeBody` (shared by `/resume` and the console dialog).
+- `/work/*` and `/notes/agent-loop` are the long-form pages (old `Header`/`Terminal`); they have no tunnel.
+- `src/fonts/`: woff2 files loaded with `next/font/local` so builds need no network. The corporate proxy breaks `next/font/google`.
 
 ## Rules
 
-- Public data only: no FactoryMind hall IDs, schema/instance names or colleagues' names anywhere in the repo.
-- Every control is a real `<button>`/`<a>`; canvases are `aria-hidden` with DOM text equivalents.
-- One global key handler only, approved by Krishanu and owned by `components/Terminal`: backtick toggles the terminal, 1–8 / Q–I hit the pads. It ignores inputs and modifier keys. Add no others.
-- Sound is plain Web Audio (`lib/audio.ts`, ported from the reference site); no audio library.
-- Routes: `/`, `/resume` (prints to one page on A4 and Letter), `/work/factorymind`, `/work/url-shortener`, `/notes/agent-loop`.
-- One PR per milestone, from a `milestone/N-*` branch.
+- Public data only: no FactoryMind hall IDs, schema/instance names, plant data, error codes, screenshots or colleagues' names anywhere in the repo.
+- Every control is a real `<button>`/`<a>` at least 40 px tall (34 px small, 52 px big); canvases are `aria-hidden` with DOM text equivalents. WCAG AA text contrast in LED, ACID and INK.
+- Key handlers: the console owns ArrowLeft/ArrowRight between views; `components/Terminal` (long-form pages only) owns backtick and the pad keys. Both ignore inputs and modifier keys. Add no others.
+- Sound is plain Web Audio (`lib/audio.ts`): one AudioContext, one shared noise buffer, one chord at a time, silent until the visitor turns sound on.
+- No `backdrop-filter` inside the console.
+- Routes: `/`, `/resume` (prints to one page on A4 and Letter), `/work/factorymind`, `/work/url-shortener`, `/notes/agent-loop`, `/Krishanu_Das_Resume.pdf`.
+- Work on a feature branch and open a PR; never push to `main`.
 
 ## Visual checks
 
-Headless Chrome with SwiftShader is too slow to show the shaders properly (rAF stalls). Use headless Chrome on the real GPU instead (`--headless=new --use-angle=d3d11 --enable-gpu --ignore-gpu-blocklist`, driven over CDP), or a real browser.
+Headless Chrome with SwiftShader is too slow to show the shaders properly (rAF stalls). Use headless Chrome on the real GPU instead (`--headless=new --use-angle=d3d11 --enable-gpu --ignore-gpu-blocklist`, driven over CDP), or a real browser. Headless rAF still stalls now and then, so take frame-rate numbers from a visible browser tab.

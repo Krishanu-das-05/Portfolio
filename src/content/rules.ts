@@ -38,7 +38,7 @@ export const rules: Rule[] = [
     evidence: [
       {
         project: "FACTORYMIND",
-        text: "The golden set came from the engineers who had solved the problems: ~100 common and ~50 rare scenarios."
+        text: "Built a 320-question golden set with plant engineers; 187 of the 200 questions run so far pass."
       },
       {
         project: "WEIGHT EDITS",
@@ -92,7 +92,7 @@ export const rules: Rule[] = [
     evidence: [
       {
         project: "FACTORYMIND",
-        text: "A four-tier governance gate decides what an agent may do alone and what needs a human."
+        text: "Human approval for high-risk actions."
       },
       {
         project: "FACTORYMIND",

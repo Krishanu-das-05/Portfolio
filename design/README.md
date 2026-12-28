@@ -1,3 +1,5 @@
+> **Facts superseded (Dec 2026).** The prototypes and FLOW.md below are the original handoff and keep its old figures (job titles, FactoryMind impact, golden-set size, governance wording). The current facts live in `src/content/` and match `public/Krishanu_Das_Resume.pdf`. Do not copy facts from this folder.
+
 # START HERE: open krishanu-site.html (the whole site, working), then FLOW.md, then the prototypes.
 
 # Prototype sources for krishanu (real data)
