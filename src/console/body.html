@@ -1,0 +1,125 @@
+<canvas id="gl" aria-hidden="true"></canvas><div id="veil" aria-hidden="true"></div>
+
+<div id="app">
+  <!-- TOP: who + contact, always visible -->
+  <header id="top" class="pane">
+    <div class="who"><b>Krishanu Das</b><span>Applied AI Engineer · Mercedes-Benz R&amp;D India · Bengaluru</span></div>
+    <div class="np" aria-live="polite"><i></i><span id="np">NOW PLAYING · INTRO</span></div>
+    <div class="acts">
+      <a class="btn sm" href="mailto:krishanu05.das@gmail.com">email</a>
+      <a class="btn sm" href="https://linkedin.com/in/krishanu-das-070a87202" target="_blank" rel="noopener">linkedin ↗</a>
+      <a class="btn sm" href="https://github.com/Krishanu-das-05" target="_blank" rel="noopener">github ↗</a>
+      <a class="btn sm hide-md" href="https://dev.to/krishanu_das" target="_blank" rel="noopener">dev.to ↗</a>
+      <button class="btn sm go" id="rbtn">résumé</button>
+      <div class="seg" role="group" aria-label="Visual mode"><button data-m="0" aria-pressed="false">LED</button><button data-m="1" aria-pressed="true">ACID</button><button data-m="2" aria-pressed="false">INK</button></div>
+      <button class="btn sm" id="snd" aria-pressed="false">sound off</button>
+    </div>
+  </header>
+
+  <!-- LEFT: the 30-second read -->
+  <aside id="id" class="pane" aria-label="About Krishanu">
+    <div>
+      <div class="k">the 30-second read</div>
+      <p class="claim">I build agent systems on real data, and the harnesses and evals that check them.</p>
+    </div>
+    <div class="stats" aria-label="Results">
+      <div class="stat"><b data-count="3" data-pre="€" data-suf="M">€3M</b><span>direct savings, FactoryMind</span></div>
+      <div class="stat"><b>14→9%</b><span>downtime and rework</span></div>
+      <div class="stat"><b data-count="4" data-suf="M+">4M+</b><span>torque events in the pipeline</span></div>
+      <div class="stat"><b>2nd</b><span>MO Digital Innovation Awards 2026</span></div>
+    </div>
+    <div>
+      <div class="k">the path</div>
+      <ul class="path">
+        <li class="now">Applied AI Engineer<small>Mercedes-Benz R&amp;D India · Oct 2025 →</small></li>
+        <li>Graduate Apprentice Trainee<small>Mercedes-Benz R&amp;D India · Oct 2024</small></li>
+        <li>AI Intern<small>Mercedes-Benz R&amp;D India · Jan 2024</small></li>
+        <li>Research intern<small>IIT Roorkee</small></li>
+        <li>B.Tech, Computer Science<small>VIT Vellore · 2020–24</small></li>
+      </ul>
+    </div>
+    <div>
+      <div class="k">five rules · one per track</div>
+      <ul class="rules" id="rules"></ul>
+    </div>
+    <div>
+      <div class="k">stack</div>
+      <p class="stack">Python, Rust · LangGraph, MCP, GraphRAG, pgvector · FastAPI, Django, Postgres · Databricks · Langfuse</p>
+    </div>
+  </aside>
+
+  <!-- CENTER: the stage -->
+  <main id="stage" aria-live="polite">
+    <div id="wipe" aria-hidden="true"></div>
+    <section class="view on" id="v-home" aria-label="Intro" style="--rc:var(--ac)">
+      <canvas id="fl" aria-hidden="true"></canvas>
+      <div class="homeL">
+        <div class="k">KD000 · the set</div>
+        <h1>krishanu<br>das<span>.</span></h1>
+        <p class="lede">Underneath every project are the same five rules. This site is a set of five tracks, one per rule, each proven at work and on the side.</p>
+        <div class="cta"><button class="btn big go" id="playhero">▶ play the set · 80 s</button><button class="btn big" id="pick">pick a track ↓</button></div>
+        <p class="hint">move over the dots · then <b>hold still</b></p>
+      </div>
+      <div class="homeR">
+        <div class="stage3d" id="deskstage"><div class="desk" id="desk" role="group" aria-label="Five rules, one fader each"></div></div>
+        <div class="soloinfo" id="soloinfo" aria-live="polite"></div>
+      </div>
+    </section>
+    <div id="trackviews"></div>
+    <section class="view" id="v-crate" aria-label="The crate" style="--rc:#FF3DF2">
+      <div class="th"><div class="k">the crate · KD001 – KD008</div><h2>everything else, playable.</h2><p class="why">Eight builds, one pad each. Every pad plays its own chord and opens its release notes. The chips show which rules it proves.</p></div>
+      <div class="grid2">
+        <div id="padstage"><div class="padstage"><div class="padbox"><div class="padhd"><span>KD · PADS</span><span id="pstat">TAP A PAD</span></div><div class="grid4" id="grid" role="group" aria-label="Pads"></div></div></div><p class="kbd">keys 1–8 · releases &nbsp; Q–I · drums and fx</p></div>
+        <div class="rel" id="rel" aria-live="polite"></div>
+      </div>
+    </section>
+    <section class="view" id="v-notes" aria-label="Notes" style="--rc:#3DE0FF">
+      <div class="th"><div class="k">notes</div><h2>written, and explained.</h2></div>
+      <div class="grid2" style="grid-template-columns:1.2fr 1fr">
+        <ul class="notelist">
+          <li><span class="dt">SEP 2026</span><span class="t">Designing a URL shortener from first principles (and the hashing trap I fell into)</span></li>
+          <li><span class="dt">OCT 2026</span><a href="https://dev.to/krishanu_das/designing-a-rate-limiter-for-an-sms-api-the-mistakes-i-made-along-the-way-1j6i" target="_blank" rel="noopener">Designing a rate limiter for an SMS API: the mistakes I made along the way</a></li>
+          <li><span class="dt">NOV 2026</span><a href="https://dev.to/krishanu_das/before-trusting-a-weight-edit-i-measured-the-bug-it-fixes-401f" target="_blank" rel="noopener">Before trusting a weight edit, I measured the bug it fixes</a></li>
+          <li><span class="dt">LIVE</span><a href="#t4">The agent loop, step by step: an interactive explainer</a></li>
+        </ul>
+        <div class="worked"><b>system design</b><span>API design for a multi-tenant RAG chatbot · load balancers · reverse proxies · database design · caching · consistency trade-offs</span><b>backend</b><span>async Python internals · Django · FastAPI</span><b>agents</b><span>effective agents · the Codex loop · agent memory · a survey of 11 coding harnesses</span><b>LLD</b><span>CodeAtlas, a call-graph service built as a five-level ladder</span></div>
+      </div>
+      <div class="tnav"><button class="btn" data-go="crate">← the crate</button><a class="btn go" href="mailto:krishanu05.das@gmail.com">say hi · krishanu05.das@gmail.com</a></div>
+    </section>
+  </main>
+
+  <!-- BOTTOM: the set list -->
+  <footer id="tl" class="pane" aria-label="The set">
+    <div class="left"><button class="btn go" id="play">▶ play the set</button><div id="clock">00:00 / 01:20</div></div>
+    <nav id="lanes" aria-label="Tracks"><div id="ph" aria-hidden="true"></div></nav>
+  </footer>
+</div>
+
+<dialog id="full" aria-label="Full track"><div style="display:flex;justify-content:flex-end"><button class="btn sm" id="fclose">close ×</button></div><div id="fbody"></div></dialog>
+
+<dialog id="resume" aria-label="Résumé">
+  <div class="noprint" style="display:flex;justify-content:flex-end;gap:8px"><button class="btn sm go" id="rprint">print / save as PDF</button><button class="btn sm" id="rclose">close ×</button></div>
+  <h2>Krishanu Das</h2>
+  <p>Applied AI Engineer · Bengaluru · krishanu05.das@gmail.com · github.com/Krishanu-das-05 · dev.to/krishanu_das · linkedin.com/in/krishanu-das-070a87202</p>
+  <h4>EXPERIENCE</h4>
+  <p><b>Mercedes-Benz R&amp;D India</b>, Jan 2024 – now<br>Applied AI Engineer (Oct 2025 –) · Graduate Apprentice Trainee (Oct 2024 – Oct 2025) · AI Intern (Jan – Sep 2024)</p>
+  <ul>
+    <li>Architected FactoryMind, a multi-agent diagnostics platform for an assembly plant: LangGraph, MCP, GraphRAG, pgvector, validated text-to-SQL, four-tier governance gate, Langfuse. €3M direct savings; downtime and rework 14% → 9%; 2nd place, MO Digital Innovation Awards 2026.</li>
+    <li>Built a Bronze-to-Lakebase pipeline for 4M+ torque events with watermark-based incremental loads, and a Delta sync behind the management dashboard (11 tables in ~75 s).</li>
+    <li>Designed the eval set with plant engineers (~100 common + ~50 rare scenarios); moved scoring from LLM-as-judge to user testing on cost.</li>
+    <li>Shipped Logibot (RAG on Azure AI Search, hybrid retrieval + semantic reranking) and BANF Analyzer (document analysis for procurement).</li>
+  </ul>
+  <h4>PROJECTS</h4>
+  <ul>
+    <li><b>Harness Lab</b>: same tasks through different coding-agent harnesses; six swappable subsystems, spend-capped. FastAPI, Postgres, OpenRouter.</li>
+    <li><b>QueryPilot</b>: data-analyst agent over uploaded data (text-to-SQL). FastAPI, Supabase, Vercel. Deployed.</li>
+    <li><b>Paper-to-repo</b>: arXiv paper → Manim animation of its core mechanism, via a LangGraph pipeline. Open source.</li>
+    <li><b>agent-platform</b>: domain-agnostic multi-agent framework extracted from production. Open source.</li>
+    <li><b>Wolf Den</b> (agents play social deduction) · <b>lumen</b> (generative-art language in Rust → WASM) · <b>CodeAtlas</b> (Python call-graph service)</li>
+  </ul>
+  <h4>WRITING</h4>
+  <ul><li>Designing a URL Shortener From First Principles (and the Hashing Trap I Fell Into)</li><li>Designing a Rate Limiter for an SMS API: The Mistakes I Made Along the Way</li><li>Before Trusting a Weight Edit, I Measured the Bug It Fixes</li></ul>
+  <h4>SKILLS · EDUCATION</h4>
+  <p>Python, Rust · LangGraph, MCP, RAG, GraphRAG, pgvector, Azure OpenAI, Azure AI Search · FastAPI, Django, Postgres · Databricks, Lakebase · Langfuse · system design, async Python</p>
+  <p>B.Tech, Computer Science, VIT Vellore (2020–2024) · Research internship, IIT Roorkee</p>
+</dialog>
