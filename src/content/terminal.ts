@@ -1,6 +1,6 @@
 /** Source: design/prototypes/Terminal.dc.html (W and replies). */
 export const projectsTw: Record<string, string> = {
-  factorymind: "agents that investigate assembly-line torque failures. GraphRAG + pgvector, validated text-to-SQL, 4-tier governance gate. €3M saved; downtime + rework 14% → 9%.",
+  factorymind: "agents that investigate assembly-line torque failures. GraphRAG + pgvector, validated text-to-SQL, human approval for high-risk actions. Plants worldwide use it for filling, where rework rate fell from 14% to 9%, with EUR 3M in credited savings.",
   harnesslab: "same tasks, same model, different agent harnesses. six swappable subsystems, every call through one capped key.",
   "paper-to-repo": "arXiv paper in, Manim animation of its core mechanism out. LangGraph comprehension pipeline.",
   "agent-platform": "open-source multi-agent framework, extracted from production.",

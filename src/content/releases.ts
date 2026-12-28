@@ -30,10 +30,10 @@ export const releases: Release[] = [
       370
     ],
     desc: "A team of agents that does the first pass of a failure investigation on a car assembly line.",
-    diagram: "torque ─▶ lakebase ─▶ LangGraph agents\n                         │ GraphRAG · pgvector\n                         │ text→SQL ─▶ validator\nengineer ◀── 4-tier gate ◀┘",
+    diagram: "torque ─▶ lakebase ─▶ LangGraph agents\n                         │ GraphRAG · pgvector\n                         │ text→SQL ─▶ validator\nengineer ◀ approval gate ◀┘",
     notes: [
-      "€3M direct savings; downtime and rework 14% → 9%",
-      "~150 golden questions from the engineers who solved them",
+      "Plants worldwide use it for filling, where rework rate fell from 14% to 9%, with EUR 3M in credited savings.",
+      "320-question golden set; 187 of the 200 questions run so far pass.",
       "2nd place, MO Digital Innovation Awards 2026"
     ],
     stack: "LangGraph · MCP · Databricks · Langfuse",
@@ -52,12 +52,13 @@ export const releases: Release[] = [
       293.7
     ],
     // Description wording from Krishanu.
-    desc: "Agent harness with record and replay at the model-client boundary: recorded runs replay identically without network calls and any divergence fails loudly. Ten tasks with automatic pass/fail checkers, per-run token and cost caps, an eval engine for live runs, and 240 tests in CI.",
+    desc: "Agent harness with record and replay at the model-client boundary: recorded runs replay identically without network calls and any divergence fails loudly. Ten tasks with automatic pass/fail checkers, per-run token and cost caps, an eval engine for live runs, and 270+ tests.",
     diagram: "tasks ─▶ harness A │ B │ C ─▶ sandbox\n              │\n       event log ─▶ eval ─▶ report",
     notes: [
       "Loop, tools, context, safety, sessions, orchestration",
       "Every model call through one spend-capped key",
-      "Built over five Saturdays, v1 scope frozen"
+      "Built over five Saturdays, v1 scope frozen",
+      "Evaluation in progress"
     ],
     stack: "FastAPI · Postgres · OpenRouter",
     href: "https://github.com/Krishanu-das-05/harness-lab"

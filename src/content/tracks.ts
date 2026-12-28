@@ -34,8 +34,8 @@ export const tracks: Track[] = [
         head: "The scale of it.",
         points: [
           "4M+ torque events in the pipeline",
-          "~150 golden questions: ~100 common, ~50 rare",
-          "9 operator personas · 4 governance tiers"
+          "320-question golden set; 187 of the 200 questions run so far pass.",
+          "Role-based access for 9 personas · human approval for high-risk actions"
         ]
       },
       {
@@ -53,16 +53,16 @@ export const tracks: Track[] = [
         points: [
           "LangGraph orchestrates; MCP servers expose the tools",
           "GraphRAG over plant knowledge, pgvector over documents",
-          "Text-to-SQL behind a validator, a four-tier gate, Langfuse on every step"
+          "Text-to-SQL behind a validator, human approval for high-risk actions, Langfuse on every step"
         ],
-        ascii: "torque ─▶ lakebase ─▶ LangGraph\n                       │ GraphRAG · pgvector\n                       │ text→SQL ─▶ validator\n                       ▼\n              4-tier gate ─▶ engineer\n\n        every step traced in Langfuse"
+        ascii: "torque ─▶ lakebase ─▶ LangGraph\n                       │ GraphRAG · pgvector\n                       │ text→SQL ─▶ validator\n                       ▼\n            approval gate ─▶ engineer\n\n        every step traced in Langfuse"
       },
       {
         name: "EVIDENCE",
         head: "Did it work?",
         points: [
-          "€3M in direct savings",
-          "Downtime and rework: 14% → 9%",
+          "Plants worldwide use it for filling, where rework rate fell from 14% to 9%, with EUR 3M in credited savings.",
+          "Used by engineers since March 2026 and line workers since August 2026",
           "Found two failure modes that ran across the whole plant",
           "2nd place, MO Digital Innovation Awards 2026"
         ]
