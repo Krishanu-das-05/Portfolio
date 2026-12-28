@@ -20,7 +20,7 @@ export const MOTION = {
   /** Lower contrast and saturation, applied as a CSS filter on the canvas. */
   filter: { saturate: 0.55, contrast: 0.8, brightness: 0.8 },
   /** Extra dimming between the tunnel and the panels, dark modes / INK. */
-  veil: { dark: 0.62, ink: 0.45 },
+  veil: { dark: 0.62, ink: 0.6 },
   /** The single frame shown with motion off or prefers-reduced-motion. */
   stillT: 11.3,
 } as const;

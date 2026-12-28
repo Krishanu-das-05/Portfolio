@@ -207,6 +207,7 @@
 
 /* Full role label (SYSTEM, MODEL, TOOL…) in its own column; the step text wraps beside it. */
 .who {
+  color: var(--who);
   flex: none;
   width: 7ch;
   font-weight: 700;
