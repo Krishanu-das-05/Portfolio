@@ -62,6 +62,8 @@ export function Console() {
   const fullRef = useRef<HTMLDialogElement>(null);
   const tourRef = useRef({ elapsed: 0, last: 0 });
   const viewRef = useRef<ViewId>('home');
+  const anchorRef = useRef<string | null>(null);
+  const [navTick, setNavTick] = useState(0);
   viewRef.current = view;
 
   const cur = views[idx(view)]!;
@@ -73,8 +75,8 @@ export function Console() {
     if (!same) (opts.replace ? history.replaceState : history.pushState).call(history, null, '', url);
     if (id !== viewRef.current && !opts.quiet) play('riser');
     setView(id);
-    if (opts.anchor) requestAnimationFrame(() => document.getElementById(opts.anchor!)?.scrollIntoView({ block: 'start' }));
-    else if (window.innerWidth <= 820) document.getElementById('stage')?.scrollIntoView({ block: 'start' });
+    anchorRef.current = opts.anchor ?? (window.innerWidth <= 820 ? 'stage' : null);
+    setNavTick((t) => t + 1);
   }, []);
 
   useEffect(() => {
@@ -83,11 +85,13 @@ export function Console() {
     const canonical = r.anchor ?? (r.id === 'home' ? '' : r.id);
     if (window.location.hash.replace(/^#/, '') !== canonical) history.replaceState(null, '', canonical ? `#${canonical}` : window.location.pathname);
     setView(r.id);
-    if (r.anchor) requestAnimationFrame(() => document.getElementById(r.anchor!)?.scrollIntoView({ block: 'start' }));
+    anchorRef.current = r.anchor ?? null;
+    setNavTick((t) => t + 1);
     const onNav = () => {
       const n = resolve(window.location.hash);
       setView(n.id);
-      if (n.anchor) requestAnimationFrame(() => document.getElementById(n.anchor!)?.scrollIntoView({ block: 'start' }));
+      anchorRef.current = n.anchor ?? (window.innerWidth <= 820 ? 'stage' : null);
+      setNavTick((t) => t + 1);
     };
     window.addEventListener('popstate', onNav);
     window.addEventListener('hashchange', onNav);
@@ -96,6 +100,14 @@ export function Console() {
       window.removeEventListener('hashchange', onNav);
     };
   }, []);
+
+  // Scroll to an in-view anchor (or, on phones, to the stage) once the new view is rendered.
+  useEffect(() => {
+    const el = anchorRef.current ? document.getElementById(anchorRef.current) : null;
+    if (!el || !el.getClientRects().length) return;
+    anchorRef.current = null;
+    el.scrollIntoView({ block: 'start' });
+  }, [view, navTick]);
 
   const go = (id: ViewId) => {
     endTour();
